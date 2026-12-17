@@ -1,6 +1,8 @@
 # Brain Wars
 **Think. Solve. Conquer.**
 
+[Play the live guest version](https://brain-wars-one.vercel.app/) · [GitHub repository](https://github.com/kotthasree/Brain-Wars)
+
 Three playable puzzles—Chain Reaction, Gravity Shift and Rule Hunter—with daily/practice challenges, hints, undo, responsive dark UI, Brain Score, Brain Profile and Brain Battles.
 
 ## Stack
@@ -39,7 +41,7 @@ cp backend/.env.example backend/.env
 docker compose --env-file backend/.env up --build
 ```
 
-No repository has been pushed and no AWS/Vercel resources have been deployed by these source changes. Real account values and deployment access are required to activate cloud mode. Terraform uses existing VPC/subnets, private-subnet egress, an ACM certificate and a GitHub OIDC provider; see the deployment guide for bootstrap ordering.
+The source is published on GitHub and the guest frontend is deployed on Vercel. AWS resources have not been provisioned. Real AWS/Cognito configuration is required to activate cloud mode. Terraform uses existing VPC/subnets, private-subnet egress, an ACM certificate and a GitHub OIDC provider; see the deployment guide for bootstrap ordering.
 
 ## Validation
 ```sh
