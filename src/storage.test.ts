@@ -1,0 +1,4 @@
+import {describe,it,expect} from 'vitest';
+import {streak,localDate,type Result} from './storage';
+const result=(date:string,mode:'daily'|'practice'='daily',won=true):Result=>({id:date,game:'chain',difficulty:'medium',mode,date,won,seconds:30,moves:3,hints:0});
+describe('daily streaks',()=>{it('counts unique consecutive local days, including yesterday before today is played',()=>{expect(streak([result('2026-12-16'),result('2026-12-16'),result('2026-12-15')],new Date(2026,11,17))).toBe(2);});it('excludes practice and losses and resets after missed days',()=>{expect(streak([result('2026-12-15'),result('2026-12-17','practice'),result('2026-12-16','daily',false)],new Date(2026,11,17))).toBe(0);});it('handles month boundaries',()=>expect(streak([result('2026-12-01'),result('2026-11-30')],new Date(2026,11,1))).toBe(2));it('formats local dates',()=>expect(localDate(new Date(2026,0,2))).toBe('2026-01-02'));});

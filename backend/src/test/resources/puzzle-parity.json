@@ -1,0 +1,2017 @@
+[
+  {
+    "seed": "parity-0",
+    "game": "chain",
+    "difficulty": "easy",
+    "board": [
+      3,
+      3,
+      3,
+      0,
+      3,
+      3,
+      3,
+      2,
+      3
+    ],
+    "walls": [],
+    "targets": [],
+    "solution": [
+      "0"
+    ],
+    "limit": 3,
+    "points": 870
+  },
+  {
+    "seed": "parity-1",
+    "game": "chain",
+    "difficulty": "easy",
+    "board": [
+      3,
+      0,
+      3,
+      3,
+      3,
+      0,
+      0,
+      3,
+      0
+    ],
+    "walls": [],
+    "targets": [],
+    "solution": [
+      "0",
+      "2"
+    ],
+    "limit": 4,
+    "points": 870
+  },
+  {
+    "seed": "parity-2",
+    "game": "chain",
+    "difficulty": "easy",
+    "board": [
+      3,
+      2,
+      3,
+      0,
+      3,
+      3,
+      3,
+      3,
+      0
+    ],
+    "walls": [],
+    "targets": [],
+    "solution": [
+      "0",
+      "1"
+    ],
+    "limit": 4,
+    "points": 870
+  },
+  {
+    "seed": "parity-3",
+    "game": "chain",
+    "difficulty": "easy",
+    "board": [
+      3,
+      3,
+      0,
+      0,
+      0,
+      0,
+      3,
+      0,
+      3
+    ],
+    "walls": [],
+    "targets": [],
+    "solution": [
+      "0",
+      "6",
+      "8"
+    ],
+    "limit": 5,
+    "points": 870
+  },
+  {
+    "seed": "parity-4",
+    "game": "chain",
+    "difficulty": "easy",
+    "board": [
+      3,
+      3,
+      2,
+      3,
+      3,
+      3,
+      3,
+      3,
+      0
+    ],
+    "walls": [],
+    "targets": [],
+    "solution": [
+      "0"
+    ],
+    "limit": 3,
+    "points": 870
+  },
+  {
+    "seed": "parity-5",
+    "game": "chain",
+    "difficulty": "easy",
+    "board": [
+      3,
+      3,
+      3,
+      3,
+      0,
+      3,
+      3,
+      2,
+      0
+    ],
+    "walls": [],
+    "targets": [],
+    "solution": [
+      "0",
+      "7"
+    ],
+    "limit": 4,
+    "points": 870
+  },
+  {
+    "seed": "parity-0",
+    "game": "chain",
+    "difficulty": "medium",
+    "board": [
+      3,
+      2,
+      3,
+      0,
+      3,
+      3,
+      3,
+      3,
+      2,
+      3,
+      3,
+      0,
+      3,
+      0,
+      3,
+      3
+    ],
+    "walls": [],
+    "targets": [],
+    "solution": [
+      "0"
+    ],
+    "limit": 2,
+    "points": 1144
+  },
+  {
+    "seed": "parity-1",
+    "game": "chain",
+    "difficulty": "medium",
+    "board": [
+      3,
+      0,
+      3,
+      3,
+      3,
+      0,
+      0,
+      2,
+      0,
+      3,
+      0,
+      3,
+      0,
+      3,
+      3,
+      0
+    ],
+    "walls": [],
+    "targets": [],
+    "solution": [
+      "0",
+      "2",
+      "7",
+      "9"
+    ],
+    "limit": 5,
+    "points": 1144
+  },
+  {
+    "seed": "parity-2",
+    "game": "chain",
+    "difficulty": "medium",
+    "board": [
+      3,
+      3,
+      3,
+      0,
+      3,
+      3,
+      3,
+      3,
+      0,
+      0,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    "walls": [],
+    "targets": [],
+    "solution": [
+      "0"
+    ],
+    "limit": 2,
+    "points": 1144
+  },
+  {
+    "seed": "parity-3",
+    "game": "chain",
+    "difficulty": "medium",
+    "board": [
+      2,
+      3,
+      0,
+      0,
+      0,
+      0,
+      3,
+      0,
+      3,
+      3,
+      2,
+      3,
+      0,
+      0,
+      3,
+      3
+    ],
+    "walls": [],
+    "targets": [],
+    "solution": [
+      "0",
+      "0",
+      "6",
+      "8"
+    ],
+    "limit": 5,
+    "points": 1144
+  },
+  {
+    "seed": "parity-4",
+    "game": "chain",
+    "difficulty": "medium",
+    "board": [
+      3,
+      2,
+      3,
+      2,
+      3,
+      3,
+      3,
+      3,
+      0,
+      3,
+      3,
+      0,
+      3,
+      0,
+      3,
+      3
+    ],
+    "walls": [],
+    "targets": [],
+    "solution": [
+      "0",
+      "12"
+    ],
+    "limit": 3,
+    "points": 1144
+  },
+  {
+    "seed": "parity-5",
+    "game": "chain",
+    "difficulty": "medium",
+    "board": [
+      3,
+      3,
+      3,
+      3,
+      0,
+      3,
+      3,
+      3,
+      0,
+      3,
+      3,
+      3,
+      3,
+      3,
+      0,
+      3
+    ],
+    "walls": [],
+    "targets": [],
+    "solution": [
+      "0"
+    ],
+    "limit": 2,
+    "points": 1144
+  },
+  {
+    "seed": "parity-0",
+    "game": "chain",
+    "difficulty": "hard",
+    "board": [
+      3,
+      3,
+      3,
+      0,
+      2,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      0,
+      3,
+      0,
+      3,
+      3,
+      0,
+      3,
+      3,
+      3,
+      3,
+      3,
+      0,
+      0,
+      3
+    ],
+    "walls": [],
+    "targets": [],
+    "solution": [
+      "0",
+      "4"
+    ],
+    "limit": 2,
+    "points": 1440
+  },
+  {
+    "seed": "parity-1",
+    "game": "chain",
+    "difficulty": "hard",
+    "board": [
+      3,
+      0,
+      3,
+      3,
+      3,
+      0,
+      0,
+      2,
+      0,
+      3,
+      0,
+      3,
+      0,
+      3,
+      3,
+      0,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      2,
+      0,
+      3
+    ],
+    "walls": [],
+    "targets": [],
+    "solution": [
+      "0",
+      "2",
+      "7"
+    ],
+    "limit": 3,
+    "points": 1440
+  },
+  {
+    "seed": "parity-2",
+    "game": "chain",
+    "difficulty": "hard",
+    "board": [
+      3,
+      3,
+      3,
+      0,
+      3,
+      2,
+      3,
+      3,
+      0,
+      0,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      2,
+      0,
+      3,
+      2,
+      3,
+      3,
+      0,
+      0,
+      3
+    ],
+    "walls": [],
+    "targets": [],
+    "solution": [
+      "0",
+      "4"
+    ],
+    "limit": 2,
+    "points": 1440
+  },
+  {
+    "seed": "parity-3",
+    "game": "chain",
+    "difficulty": "hard",
+    "board": [
+      3,
+      3,
+      0,
+      0,
+      0,
+      0,
+      3,
+      0,
+      3,
+      3,
+      3,
+      3,
+      0,
+      0,
+      3,
+      3,
+      0,
+      2,
+      3,
+      0,
+      3,
+      3,
+      2,
+      0,
+      3
+    ],
+    "walls": [],
+    "targets": [],
+    "solution": [
+      "0",
+      "8",
+      "17",
+      "17",
+      "24"
+    ],
+    "limit": 5,
+    "points": 1440
+  },
+  {
+    "seed": "parity-4",
+    "game": "chain",
+    "difficulty": "hard",
+    "board": [
+      2,
+      2,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      0,
+      3,
+      3,
+      0,
+      3,
+      0,
+      2,
+      3,
+      0,
+      0,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      0
+    ],
+    "walls": [],
+    "targets": [],
+    "solution": [
+      "0",
+      "0"
+    ],
+    "limit": 2,
+    "points": 1440
+  },
+  {
+    "seed": "parity-5",
+    "game": "chain",
+    "difficulty": "hard",
+    "board": [
+      3,
+      3,
+      3,
+      3,
+      0,
+      3,
+      3,
+      3,
+      0,
+      3,
+      3,
+      3,
+      3,
+      2,
+      0,
+      3,
+      3,
+      3,
+      0,
+      3,
+      3,
+      0,
+      3,
+      0,
+      2
+    ],
+    "walls": [],
+    "targets": [],
+    "solution": [
+      "0",
+      "9",
+      "13",
+      "19",
+      "24"
+    ],
+    "limit": 5,
+    "points": 1440
+  },
+  {
+    "seed": "parity-0",
+    "game": "gravity",
+    "difficulty": "easy",
+    "board": [
+      2,
+      13
+    ],
+    "walls": [
+      6,
+      5
+    ],
+    "targets": [
+      12,
+      10
+    ],
+    "solution": [
+      "up",
+      "right",
+      "down",
+      "left"
+    ],
+    "limit": 9,
+    "points": 893
+  },
+  {
+    "seed": "parity-1",
+    "game": "gravity",
+    "difficulty": "easy",
+    "board": [
+      5,
+      12
+    ],
+    "walls": [
+      14,
+      8
+    ],
+    "targets": [
+      2,
+      9
+    ],
+    "solution": [
+      "up",
+      "right",
+      "up"
+    ],
+    "limit": 8,
+    "points": 893
+  },
+  {
+    "seed": "parity-2",
+    "game": "gravity",
+    "difficulty": "easy",
+    "board": [
+      7,
+      9
+    ],
+    "walls": [
+      13,
+      8
+    ],
+    "targets": [
+      6,
+      10
+    ],
+    "solution": [
+      "right",
+      "left"
+    ],
+    "limit": 7,
+    "points": 893
+  },
+  {
+    "seed": "parity-3",
+    "game": "gravity",
+    "difficulty": "easy",
+    "board": [
+      13,
+      1
+    ],
+    "walls": [
+      9,
+      14
+    ],
+    "targets": [
+      4,
+      8
+    ],
+    "solution": [
+      "left",
+      "up",
+      "down"
+    ],
+    "limit": 8,
+    "points": 893
+  },
+  {
+    "seed": "parity-4",
+    "game": "gravity",
+    "difficulty": "easy",
+    "board": [
+      9,
+      13
+    ],
+    "walls": [
+      0,
+      12
+    ],
+    "targets": [
+      4,
+      2
+    ],
+    "solution": [
+      "left",
+      "up",
+      "right"
+    ],
+    "limit": 8,
+    "points": 893
+  },
+  {
+    "seed": "parity-5",
+    "game": "gravity",
+    "difficulty": "easy",
+    "board": [
+      2,
+      7
+    ],
+    "walls": [
+      1,
+      13
+    ],
+    "targets": [
+      3,
+      4
+    ],
+    "solution": [
+      "right",
+      "left"
+    ],
+    "limit": 7,
+    "points": 893
+  },
+  {
+    "seed": "parity-0",
+    "game": "gravity",
+    "difficulty": "medium",
+    "board": [
+      18,
+      15
+    ],
+    "walls": [
+      10,
+      22,
+      1
+    ],
+    "targets": [
+      8,
+      24
+    ],
+    "solution": [
+      "up",
+      "right",
+      "down"
+    ],
+    "limit": 7,
+    "points": 1200
+  },
+  {
+    "seed": "parity-1",
+    "game": "gravity",
+    "difficulty": "medium",
+    "board": [
+      7,
+      20
+    ],
+    "walls": [
+      9,
+      2,
+      21
+    ],
+    "targets": [
+      13,
+      8
+    ],
+    "solution": [
+      "left",
+      "up",
+      "right",
+      "down",
+      "right",
+      "up",
+      "left"
+    ],
+    "limit": 11,
+    "points": 1200
+  },
+  {
+    "seed": "parity-2",
+    "game": "gravity",
+    "difficulty": "medium",
+    "board": [
+      24,
+      15
+    ],
+    "walls": [
+      17,
+      21,
+      12
+    ],
+    "targets": [
+      16,
+      20
+    ],
+    "solution": [
+      "up",
+      "left",
+      "down"
+    ],
+    "limit": 7,
+    "points": 1200
+  },
+  {
+    "seed": "parity-3",
+    "game": "gravity",
+    "difficulty": "medium",
+    "board": [
+      17,
+      8
+    ],
+    "walls": [
+      3,
+      13,
+      4
+    ],
+    "targets": [
+      1,
+      23
+    ],
+    "solution": [
+      "up",
+      "left",
+      "down",
+      "right"
+    ],
+    "limit": 8,
+    "points": 1200
+  },
+  {
+    "seed": "parity-4",
+    "game": "gravity",
+    "difficulty": "medium",
+    "board": [
+      12,
+      10
+    ],
+    "walls": [
+      17,
+      18,
+      22
+    ],
+    "targets": [
+      5,
+      8
+    ],
+    "solution": [
+      "right",
+      "up",
+      "left",
+      "down"
+    ],
+    "limit": 8,
+    "points": 1200
+  },
+  {
+    "seed": "parity-5",
+    "game": "gravity",
+    "difficulty": "medium",
+    "board": [
+      22,
+      2
+    ],
+    "walls": [
+      15,
+      6,
+      17
+    ],
+    "targets": [
+      8,
+      23
+    ],
+    "solution": [
+      "right",
+      "up",
+      "left",
+      "right",
+      "down",
+      "left"
+    ],
+    "limit": 10,
+    "points": 1200
+  },
+  {
+    "seed": "parity-0",
+    "game": "gravity",
+    "difficulty": "hard",
+    "board": [
+      11,
+      2,
+      25
+    ],
+    "walls": [
+      7,
+      34,
+      23,
+      33
+    ],
+    "targets": [
+      30,
+      18,
+      15
+    ],
+    "solution": [
+      "up",
+      "right",
+      "down",
+      "left",
+      "up",
+      "down"
+    ],
+    "limit": 9,
+    "points": 1463
+  },
+  {
+    "seed": "parity-1",
+    "game": "gravity",
+    "difficulty": "hard",
+    "board": [
+      13,
+      29,
+      16
+    ],
+    "walls": [
+      0,
+      11,
+      19,
+      35
+    ],
+    "targets": [
+      15,
+      4,
+      31
+    ],
+    "solution": [
+      "up",
+      "left",
+      "down",
+      "left",
+      "right",
+      "up"
+    ],
+    "limit": 9,
+    "points": 1463
+  },
+  {
+    "seed": "parity-2",
+    "game": "gravity",
+    "difficulty": "hard",
+    "board": [
+      10,
+      7,
+      28
+    ],
+    "walls": [
+      3,
+      19,
+      5,
+      15
+    ],
+    "targets": [
+      6,
+      11,
+      23
+    ],
+    "solution": [
+      "right",
+      "up",
+      "left",
+      "down",
+      "right",
+      "up"
+    ],
+    "limit": 9,
+    "points": 1463
+  },
+  {
+    "seed": "parity-3",
+    "game": "gravity",
+    "difficulty": "hard",
+    "board": [
+      5,
+      34,
+      21
+    ],
+    "walls": [
+      23,
+      19,
+      14,
+      9
+    ],
+    "targets": [
+      26,
+      3,
+      25
+    ],
+    "solution": [
+      "left",
+      "down",
+      "right",
+      "up",
+      "left"
+    ],
+    "limit": 8,
+    "points": 1463
+  },
+  {
+    "seed": "parity-4",
+    "game": "gravity",
+    "difficulty": "hard",
+    "board": [
+      20,
+      3,
+      9
+    ],
+    "walls": [
+      26,
+      29,
+      28,
+      33
+    ],
+    "targets": [
+      1,
+      23,
+      18
+    ],
+    "solution": [
+      "down",
+      "right",
+      "up",
+      "left",
+      "down"
+    ],
+    "limit": 8,
+    "points": 1463
+  },
+  {
+    "seed": "parity-5",
+    "game": "gravity",
+    "difficulty": "hard",
+    "board": [
+      12,
+      4,
+      29
+    ],
+    "walls": [
+      35,
+      13,
+      9,
+      11
+    ],
+    "targets": [
+      7,
+      32,
+      25
+    ],
+    "solution": [
+      "left",
+      "up",
+      "right",
+      "left",
+      "down",
+      "right"
+    ],
+    "limit": 9,
+    "points": 1463
+  },
+  {
+    "seed": "parity-0",
+    "game": "rule",
+    "difficulty": "easy",
+    "examples": [
+      [
+        3,
+        0,
+        2
+      ],
+      [
+        1,
+        0,
+        2
+      ],
+      [
+        3,
+        2,
+        2
+      ],
+      [
+        1,
+        1,
+        0
+      ]
+    ],
+    "accepted": [
+      true,
+      true,
+      false,
+      false
+    ],
+    "options": [
+      "2-1-2",
+      "3-3-3",
+      "2-1-0",
+      "1-3-3"
+    ],
+    "solution": [
+      "2-1-0"
+    ],
+    "limit": 3,
+    "points": 870
+  },
+  {
+    "seed": "parity-1",
+    "game": "rule",
+    "difficulty": "easy",
+    "examples": [
+      [
+        1,
+        0,
+        3
+      ],
+      [
+        3,
+        1,
+        2
+      ],
+      [
+        2,
+        0,
+        2
+      ],
+      [
+        0,
+        2,
+        0
+      ]
+    ],
+    "accepted": [
+      true,
+      true,
+      false,
+      false
+    ],
+    "options": [
+      "3-2-1",
+      "3-0-3",
+      "1-2-2",
+      "1-2-1"
+    ],
+    "solution": [
+      "3-2-1"
+    ],
+    "limit": 3,
+    "points": 870
+  },
+  {
+    "seed": "parity-2",
+    "game": "rule",
+    "difficulty": "easy",
+    "examples": [
+      [
+        2,
+        3,
+        0
+      ],
+      [
+        0,
+        2,
+        3
+      ],
+      [
+        2,
+        1,
+        1
+      ],
+      [
+        0,
+        1,
+        1
+      ]
+    ],
+    "accepted": [
+      true,
+      true,
+      false,
+      false
+    ],
+    "options": [
+      "1-2-1",
+      "3-2-2",
+      "1-3-3",
+      "1-0-3"
+    ],
+    "solution": [
+      "1-0-3"
+    ],
+    "limit": 3,
+    "points": 870
+  },
+  {
+    "seed": "parity-3",
+    "game": "rule",
+    "difficulty": "easy",
+    "examples": [
+      [
+        3,
+        0,
+        3
+      ],
+      [
+        3,
+        1,
+        3
+      ],
+      [
+        2,
+        3,
+        1
+      ],
+      [
+        3,
+        1,
+        1
+      ]
+    ],
+    "accepted": [
+      true,
+      true,
+      false,
+      false
+    ],
+    "options": [
+      "1-3-0",
+      "0-0-1",
+      "2-0-1",
+      "0-1-0"
+    ],
+    "solution": [
+      "0-1-0"
+    ],
+    "limit": 3,
+    "points": 870
+  },
+  {
+    "seed": "parity-4",
+    "game": "rule",
+    "difficulty": "easy",
+    "examples": [
+      [
+        2,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        1
+      ],
+      [
+        3,
+        1,
+        2
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        2
+      ]
+    ],
+    "accepted": [
+      true,
+      true,
+      false,
+      false,
+      true
+    ],
+    "options": [
+      "0-3-2",
+      "2-3-0",
+      "1-2-3",
+      "2-3-3"
+    ],
+    "solution": [
+      "2-3-3"
+    ],
+    "limit": 3,
+    "points": 870
+  },
+  {
+    "seed": "parity-5",
+    "game": "rule",
+    "difficulty": "easy",
+    "examples": [
+      [
+        2,
+        1,
+        1
+      ],
+      [
+        2,
+        3,
+        3
+      ],
+      [
+        2,
+        2,
+        2
+      ],
+      [
+        1,
+        1,
+        1
+      ],
+      [
+        2,
+        2,
+        3
+      ]
+    ],
+    "accepted": [
+      true,
+      true,
+      false,
+      false,
+      false
+    ],
+    "options": [
+      "0-1-3",
+      "1-0-1",
+      "1-1-3",
+      "1-0-0"
+    ],
+    "solution": [
+      "1-0-0"
+    ],
+    "limit": 3,
+    "points": 870
+  },
+  {
+    "seed": "parity-0",
+    "game": "rule",
+    "difficulty": "medium",
+    "examples": [
+      [
+        2,
+        3,
+        3,
+        2
+      ],
+      [
+        1,
+        0,
+        0,
+        1
+      ],
+      [
+        3,
+        3,
+        1,
+        1
+      ],
+      [
+        2,
+        2,
+        1,
+        3
+      ],
+      [
+        0,
+        2,
+        1,
+        0
+      ]
+    ],
+    "accepted": [
+      true,
+      true,
+      false,
+      false,
+      false
+    ],
+    "options": [
+      "3-0-1-3",
+      "1-1-3-2",
+      "1-3-2-1",
+      "2-1-1-2"
+    ],
+    "solution": [
+      "2-1-1-2"
+    ],
+    "limit": 2,
+    "points": 1144
+  },
+  {
+    "seed": "parity-1",
+    "game": "rule",
+    "difficulty": "medium",
+    "examples": [
+      [
+        3,
+        2,
+        3,
+        2
+      ],
+      [
+        0,
+        3,
+        0,
+        3
+      ],
+      [
+        1,
+        2,
+        0,
+        0
+      ],
+      [
+        2,
+        0,
+        0,
+        3
+      ],
+      [
+        0,
+        1,
+        1,
+        0
+      ]
+    ],
+    "accepted": [
+      true,
+      true,
+      false,
+      false,
+      false
+    ],
+    "options": [
+      "3-1-2-3",
+      "2-3-2-3",
+      "2-1-3-3",
+      "0-1-2-2"
+    ],
+    "solution": [
+      "2-3-2-3"
+    ],
+    "limit": 2,
+    "points": 1144
+  },
+  {
+    "seed": "parity-2",
+    "game": "rule",
+    "difficulty": "medium",
+    "examples": [
+      [
+        3,
+        1,
+        3,
+        1
+      ],
+      [
+        0,
+        1,
+        0,
+        1
+      ],
+      [
+        2,
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        3
+      ],
+      [
+        2,
+        2,
+        1,
+        2
+      ]
+    ],
+    "accepted": [
+      true,
+      true,
+      false,
+      false,
+      false
+    ],
+    "options": [
+      "2-3-1-1",
+      "1-2-1-2",
+      "1-1-0-2",
+      "1-2-0-2"
+    ],
+    "solution": [
+      "1-2-1-2"
+    ],
+    "limit": 2,
+    "points": 1144
+  },
+  {
+    "seed": "parity-3",
+    "game": "rule",
+    "difficulty": "medium",
+    "examples": [
+      [
+        1,
+        3,
+        0,
+        1
+      ],
+      [
+        0,
+        1,
+        2,
+        0
+      ],
+      [
+        0,
+        2,
+        2,
+        1
+      ],
+      [
+        0,
+        1,
+        1,
+        1
+      ],
+      [
+        2,
+        0,
+        3,
+        0
+      ]
+    ],
+    "accepted": [
+      true,
+      true,
+      false,
+      false,
+      false
+    ],
+    "options": [
+      "3-0-0-0",
+      "2-2-2-2",
+      "1-1-1-0",
+      "1-0-3-1"
+    ],
+    "solution": [
+      "1-0-3-1"
+    ],
+    "limit": 2,
+    "points": 1144
+  },
+  {
+    "seed": "parity-4",
+    "game": "rule",
+    "difficulty": "medium",
+    "examples": [
+      [
+        1,
+        2,
+        3,
+        2
+      ],
+      [
+        2,
+        2,
+        0,
+        3
+      ],
+      [
+        3,
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        3,
+        3,
+        3
+      ]
+    ],
+    "accepted": [
+      true,
+      true,
+      false,
+      false
+    ],
+    "options": [
+      "1-1-2-1",
+      "1-0-1-1",
+      "3-1-3-3",
+      "1-0-0-0"
+    ],
+    "solution": [
+      "1-1-2-1"
+    ],
+    "limit": 2,
+    "points": 1144
+  },
+  {
+    "seed": "parity-5",
+    "game": "rule",
+    "difficulty": "medium",
+    "examples": [
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        3,
+        3,
+        3,
+        3
+      ],
+      [
+        3,
+        3,
+        2,
+        2
+      ],
+      [
+        0,
+        2,
+        0,
+        1
+      ]
+    ],
+    "accepted": [
+      true,
+      true,
+      false,
+      false
+    ],
+    "options": [
+      "2-1-1-1",
+      "2-2-2-2",
+      "3-0-1-0",
+      "2-2-0-1"
+    ],
+    "solution": [
+      "2-2-2-2"
+    ],
+    "limit": 2,
+    "points": 1144
+  },
+  {
+    "seed": "parity-0",
+    "game": "rule",
+    "difficulty": "hard",
+    "examples": [
+      [
+        1,
+        2,
+        3,
+        2,
+        1
+      ],
+      [
+        2,
+        0,
+        3,
+        0,
+        2
+      ],
+      [
+        0,
+        1,
+        3,
+        3,
+        2
+      ],
+      [
+        1,
+        2,
+        3,
+        2,
+        0
+      ],
+      [
+        0,
+        3,
+        0,
+        1,
+        0
+      ]
+    ],
+    "accepted": [
+      true,
+      true,
+      false,
+      false,
+      false
+    ],
+    "options": [
+      "1-1-2-1-3",
+      "2-2-1-0-2",
+      "1-3-2-3-1",
+      "3-2-1-1-3"
+    ],
+    "solution": [
+      "1-3-2-3-1"
+    ],
+    "limit": 2,
+    "points": 1440
+  },
+  {
+    "seed": "parity-1",
+    "game": "rule",
+    "difficulty": "hard",
+    "examples": [
+      [
+        1,
+        2,
+        1,
+        2,
+        1
+      ],
+      [
+        3,
+        0,
+        3,
+        0,
+        3
+      ],
+      [
+        2,
+        1,
+        2,
+        3,
+        0
+      ],
+      [
+        0,
+        3,
+        1,
+        2,
+        2
+      ],
+      [
+        0,
+        3,
+        2,
+        0,
+        0
+      ],
+      [
+        3,
+        0,
+        3,
+        3,
+        3
+      ],
+      [
+        0,
+        0,
+        3,
+        0,
+        0
+      ]
+    ],
+    "accepted": [
+      true,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "options": [
+      "0-1-3-0-3",
+      "3-2-2-3-0",
+      "0-0-0-1-2",
+      "2-1-2-1-2"
+    ],
+    "solution": [
+      "2-1-2-1-2"
+    ],
+    "limit": 2,
+    "points": 1440
+  },
+  {
+    "seed": "parity-2",
+    "game": "rule",
+    "difficulty": "hard",
+    "examples": [
+      [
+        3,
+        1,
+        3,
+        1,
+        3
+      ],
+      [
+        3,
+        0,
+        3,
+        0,
+        3
+      ],
+      [
+        0,
+        0,
+        0,
+        2,
+        2
+      ],
+      [
+        0,
+        3,
+        2,
+        2,
+        1
+      ],
+      [
+        0,
+        3,
+        1,
+        2,
+        0
+      ],
+      [
+        2,
+        3,
+        1,
+        3,
+        2
+      ]
+    ],
+    "accepted": [
+      true,
+      true,
+      false,
+      false,
+      false,
+      false
+    ],
+    "options": [
+      "0-2-0-2-0",
+      "2-0-2-3-2",
+      "3-1-1-0-1",
+      "0-0-2-3-1"
+    ],
+    "solution": [
+      "0-2-0-2-0"
+    ],
+    "limit": 2,
+    "points": 1440
+  },
+  {
+    "seed": "parity-3",
+    "game": "rule",
+    "difficulty": "hard",
+    "examples": [
+      [
+        1,
+        2,
+        2,
+        1,
+        1
+      ],
+      [
+        1,
+        3,
+        1,
+        1,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        2,
+        0
+      ],
+      [
+        2,
+        3,
+        3,
+        2,
+        1
+      ]
+    ],
+    "accepted": [
+      true,
+      true,
+      false,
+      false
+    ],
+    "options": [
+      "1-1-0-1-1",
+      "0-3-3-2-3",
+      "2-3-1-1-0",
+      "1-2-3-1-1"
+    ],
+    "solution": [
+      "1-2-3-1-1"
+    ],
+    "limit": 2,
+    "points": 1440
+  },
+  {
+    "seed": "parity-4",
+    "game": "rule",
+    "difficulty": "hard",
+    "examples": [
+      [
+        3,
+        3,
+        2,
+        0,
+        3
+      ],
+      [
+        3,
+        2,
+        0,
+        2,
+        3
+      ],
+      [
+        0,
+        2,
+        1,
+        1,
+        1
+      ],
+      [
+        0,
+        1,
+        1,
+        3,
+        2
+      ]
+    ],
+    "accepted": [
+      true,
+      true,
+      false,
+      false
+    ],
+    "options": [
+      "0-1-1-3-1",
+      "1-1-3-1-2",
+      "2-0-3-3-3",
+      "3-3-1-3-1"
+    ],
+    "solution": [
+      "1-1-3-1-2"
+    ],
+    "limit": 2,
+    "points": 1440
+  },
+  {
+    "seed": "parity-5",
+    "game": "rule",
+    "difficulty": "hard",
+    "examples": [
+      [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      [
+        1,
+        3,
+        3,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        1,
+        0,
+        1
+      ]
+    ],
+    "accepted": [
+      true,
+      true,
+      false,
+      false
+    ],
+    "options": [
+      "2-2-2-2-2",
+      "2-3-0-3-3",
+      "0-2-1-1-0",
+      "3-2-1-3-0"
+    ],
+    "solution": [
+      "2-2-2-2-2"
+    ],
+    "limit": 2,
+    "points": 1440
+  }
+]

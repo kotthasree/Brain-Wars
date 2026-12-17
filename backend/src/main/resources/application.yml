@@ -1,0 +1,40 @@
+server:
+  port: ${PORT:8080}
+  max-http-request-header-size: 16KB
+  tomcat:
+    max-http-form-post-size: 128KB
+spring:
+  application:
+    name: brain-wars-api
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/brainwars}
+    username: ${DATABASE_USER:brainwars}
+    password: ${DATABASE_PASSWORD}
+    hikari:
+      maximum-pool-size: 8
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:}
+      ssl:
+        enabled: ${REDIS_TLS:false}
+      connect-timeout: 2s
+      timeout: 2s
+  jackson:
+    deserialization:
+      fail-on-unknown-properties: true
+app:
+  cognito-issuer: ${COGNITO_ISSUER}
+  cognito-client-id: ${COGNITO_CLIENT_ID}
+  allowed-origins: ${ALLOWED_ORIGINS:http://localhost:5173,http://127.0.0.1:5173}
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      probes:
+        enabled: true
+      show-details: never

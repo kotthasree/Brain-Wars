@@ -1,0 +1,14 @@
+region = "ap-south-1"
+name = "brain-wars"
+vpc_id = "vpc-REPLACE"
+public_subnet_ids = ["subnet-PUBLIC_A", "subnet-PUBLIC_B"]
+private_subnet_ids = ["subnet-PRIVATE_A", "subnet-PRIVATE_B"]
+frontend_origin = "https://your-project.vercel.app"
+api_origin = "https://api.your-domain.com"
+api_certificate_arn = "arn:aws:acm:ap-south-1:ACCOUNT:certificate/REPLACE"
+cognito_domain_prefix = "your-unique-brain-wars-login"
+github_repository = "YOUR_USERNAME/Brain-Wars"
+github_oidc_provider_arn = "arn:aws:iam::ACCOUNT:oidc-provider/token.actions.githubusercontent.com"
+image_tag = "bootstrap"
+desired_count = 0
+allow_local_auth = true

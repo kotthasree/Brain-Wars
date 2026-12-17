@@ -1,0 +1,10 @@
+# Copy to backend.tf before initial provisioning; create this bucket separately.
+terraform {
+  backend "s3" {}
+}
+# terraform init \
+#   -backend-config="bucket=YOUR-PRIVATE-STATE-BUCKET" \
+#   -backend-config="key=brain-wars/production.tfstate" \
+#   -backend-config="region=ap-south-1" \
+#   -backend-config="encrypt=true" \
+#   -backend-config="use_lockfile=true"
