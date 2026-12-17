@@ -41,7 +41,7 @@ const categories=[
 ] as const;
 export function brainProfile(results:Result[]){
  // IDs guard against repeated results supplied by callers or older storage versions.
- const unique=[...new Map(results.map(r=>[r.id,r])).values()];
+ const unique=[...new Map(results.filter(r=>r.mode!=='battle').map(r=>[r.id,r])).values()];
  const rows=categories.map(category=>{const runs=unique.filter(r=>(category.games as readonly string[]).includes(r.game));return {...category,samples:runs.length,value:runs.length?Math.round(runs.reduce((sum,r)=>sum+(category.id==='speed'?scoreResult(r).speed:scoreResult(r).performance),0)/runs.length):null};});
  const primary=rows.filter(r=>['logic','strategy','spatial'].includes(r.id)&&r.value!==null&&r.value>0);
  const highest=Math.max(0,...primary.map(r=>r.value!));
