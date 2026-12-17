@@ -18,3 +18,9 @@ describe('battle exchange and comparison',()=>{
  it('ranks successful clears before failures, then score, time, and total moves',()=>{const b=challenge();expect(compareBattle({...b,entries:[entry('host',{won:false}),entry('friend')]})).toBe('friend');expect(compareBattle({...b,entries:[entry('host',{hints:2}),entry('friend')]})).toBe('friend');expect(compareBattle({...b,entries:[entry('host',{seconds:20}),entry('friend')]})).toBe('host');expect(compareBattle({...b,entries:[entry('host'),entry('friend')]})).toBe('tie');expect(compareBattle({...b,entries:[entry('host',{won:false}),entry('friend',{won:false})]})).toBe('tie');expect(compareBattle({...b,entries:[entry('host',{moves:9999,totalMoves:9999}),entry('friend',{moves:10000,totalMoves:10000})]})).toBe('host');expect(compareBattle(b)).toBeNull();});
  it('restores battles after refresh and tolerates corrupt storage',()=>{const store=new Map<string,string>();vi.stubGlobal('localStorage',{getItem:(k:string)=>store.get(k)??null,setItem:(k:string,v:string)=>store.set(k,v)});const b=challenge();persistBattle(b);persistBattle({...b,entries:[entry('host')]});expect(loadBattles()).toEqual([{...b,entries:[entry('host')]}]);store.set('brain-wars:battles:v1','oops');expect(loadBattles()).toEqual([]);});
 });
+
+it('discards unknown fields and prototype-like keys from untrusted battle packets',()=>{
+ const packet={...challenge(),notes:'untrusted',challenge:{...challenge().challenge,solution:'do not keep'},entries:[{...entry('host'),extra:'untrusted'}]};
+ const parsed=parseBattleLink(battleLink(packet as Battle,'https://brain.example/'));
+ expect(Object.keys(parsed).sort()).toEqual(['challenge','entries']);expect('solution' in parsed.challenge).toBe(false);expect('extra' in parsed.entries[0]).toBe(false);
+});
