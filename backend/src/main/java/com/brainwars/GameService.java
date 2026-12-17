@@ -5,6 +5,8 @@ import java.util.*;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.transaction.support.TransactionSynchronization;
+import org.springframework.transaction.support.TransactionSynchronizationManager;
 import org.springframework.web.server.ResponseStatusException;
 import static org.springframework.http.HttpStatus.*;
 
@@ -52,8 +54,8 @@ public class GameService {
   String game=(String)s.get("game"),difficulty=(String)s.get("difficulty"),mode=(String)s.get("mode");Puzzles.Puzzle p=Puzzles.generate(game,(String)s.get("seed"),difficulty,((Number)s.get("protocol_version")).intValue());Puzzles.Outcome outcome=Puzzles.replay(p,actions);int seconds=(int)elapsed,points=Puzzles.score(game,difficulty,outcome,seconds,((Number)s.get("protocol_version")).intValue()),credit=0;
   if(mode.equals("daily")&&outcome.won()&&db.queryForObject("SELECT count(*) FROM results WHERE subject=? AND game=? AND difficulty=? AND challenge_date=? AND daily_credit>0",Integer.class,sub,game,difficulty,s.get("challenge_date"))==0)credit=points;
   db.update("INSERT INTO results(id,subject,game,difficulty,mode,challenge_date,won,seconds,moves,total_moves,hints,optimal_moves,points,daily_credit,battle_id,protocol_version) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",id,sub,game,difficulty,mode,s.get("challenge_date"),outcome.won(),seconds,outcome.moves(),outcome.totalMoves(),outcome.hints(),outcome.optimalMoves(),points,credit,s.get("battle_id"),s.get("protocol_version"));
-  // Cache TTL bounds stale reads across transaction completion / Redis failures.
-  leaderboard.invalidate();return db.query("SELECT * FROM results WHERE id=?",(rs,n)->result(rs),id).get(0);
+  // Invalidate only after the result is visible to other transactions.
+  if(TransactionSynchronizationManager.isSynchronizationActive())TransactionSynchronizationManager.registerSynchronization(new TransactionSynchronization(){@Override public void afterCommit(){leaderboard.invalidate();}});else leaderboard.invalidate();return db.query("SELECT * FROM results WHERE id=?",(rs,n)->result(rs),id).get(0);
  }
  @Transactional public Map<String,Object> createBattle(String sub,String game,String difficulty){player(sub);leaderboard.limit(sub);Puzzles.tier(difficulty);if(!List.of("chain","gravity","rule").contains(game))throw problem(BAD_REQUEST,"Invalid game");UUID id=UUID.randomUUID();db.update("INSERT INTO battles(id,host_subject,game,difficulty,seed,protocol_version) VALUES (?,?,?,?,?,3)",id,sub,game,difficulty,UUID.randomUUID().toString());return battle(sub,id);}
  private Map<String,Object> lockedBattle(UUID id){List<Map<String,Object>> rows=db.queryForList("SELECT * FROM battles WHERE id=? FOR UPDATE",id);if(rows.isEmpty())throw problem(NOT_FOUND,"Battle not found");return rows.get(0);}

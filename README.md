@@ -70,3 +70,5 @@ Chain Reaction now requires at least 4/9/16 moves on easy/medium/hard, with mixe
 **Retry board** restores the current challenge. **New puzzle** creates a fresh practice board; daily games offer **New practice puzzle** so you are never stuck replaying the daily seed. Battle boards remain fixed for both players. See [docs/GAME_QUALITY.md](docs/GAME_QUALITY.md) for the audit and regression coverage.
 
 Rule Hunter now offers 3/4/5 progressive rounds. New runs in every game use solver-based move efficiency, time and hints for scoring. Practice avoids the last 30 actual layouts per game/difficulty; Retry and daily puzzles deliberately preserve their challenge. See [game quality](docs/GAME_QUALITY.md) for the formula and version compatibility.
+
+Running scores now update while you play. Brain Battle includes scan-to-play QR invitations. Account battle results and leaderboards refresh automatically; guest battles on separate devices still exchange result links. See [account setup](docs/ACCOUNT_SETUP.md) for the exact Cognito, API, database and Vercel settings required to enable cross-device accounts.

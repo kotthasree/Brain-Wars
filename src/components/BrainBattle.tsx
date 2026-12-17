@@ -1,3 +1,4 @@
+import ChallengeQR from './ChallengeQR';
 import {useEffect,useRef,useState} from 'react';
 import {Copy,Link,Plus,Swords,ArrowRight} from 'lucide-react';
 import {games,type GameId,type Difficulty} from '../games/engine';
@@ -10,8 +11,12 @@ export default function BrainBattle(){
  const playButton=useRef<HTMLButtonElement>(null),latest=useRef(battles);latest.current=battles;
  const active=battles.find(b=>b.challenge.id===activeId)??null;
  const commit=(b:Battle)=>{const current=latest.current,index=current.findIndex(x=>x.challenge.id===b.challenge.id);const next=index<0?[...current,b]:current.map((x,i)=>i===index?b:x);latest.current=next;setBattles(next);persistBattle(b);setActiveId(b.challenge.id);setCopied(false);};
- const importLink=(text:string)=>{try{const incoming=parseBattleLink(text),old=latest.current.find(b=>b.challenge.id===incoming.challenge.id);commit(mergeBattle(old,incoming));setError('');setNotice('Battle loaded. Both players get the same puzzle and move limit.');setInput('');}catch(e){setError((e as Error).message);}};
- useEffect(()=>{const read=()=>{if(window.location.hash.startsWith('#battle='))importLink(window.location.href);};read();window.addEventListener('hashchange',read);return()=>window.removeEventListener('hashchange',read);},[]);
+ const importLink=(text:string,autoStart=false)=>{try{const incoming=parseBattleLink(text),old=latest.current.find(b=>b.challenge.id===incoming.challenge.id);const merged=mergeBattle(old,incoming);commit(merged);if(autoStart&&!merged.entries.some(e=>e.playerId===playerId)&&(playerId===merged.challenge.hostId||!merged.entries.some(e=>e.playerId!==merged.challenge.hostId)))setPlaying(true);setError('');setNotice('Battle loaded. Both players get the same puzzle and move limit.');setInput('');}catch(e){setError((e as Error).message);}};
+ useEffect(()=>{const read=()=>{if(window.location.hash.startsWith('#battle='))importLink(window.location.href,new URLSearchParams(window.location.hash.slice(1)).get('play')==='1');};read();window.addEventListener('hashchange',read);return()=>window.removeEventListener('hashchange',read);},[]);
+ useEffect(()=>{
+  const sync=(e:StorageEvent)=>{if(e.key!=='brain-wars:battles:v1'&&e.key!==null)return;const incoming=loadBattles();let next=[...latest.current];for(const b of incoming){const index=next.findIndex(x=>x.challenge.id===b.challenge.id);try{if(index<0)next.push(b);else next[index]=mergeBattle(next[index],b);}catch{/* Ignore unrelated or invalid updates. */}}latest.current=next;setBattles(next);};
+  window.addEventListener('storage',sync);return()=>window.removeEventListener('storage',sync);
+ },[]);
  const myEntry=active?.entries.find(e=>e.playerId===playerId),guest=active?.entries.find(e=>e.playerId!==active.challenge.hostId);
  const canJoin=active&&(playerId===active.challenge.hostId||!guest||guest.playerId===playerId);
  const url=active?battleLink(active,window.location.href):'';
@@ -31,8 +36,8 @@ export default function BrainBattle(){
  <p className="battle-rules">A solve beats an unfinished board. Among solves, higher score wins; ties use faster time, then fewer moves. Moves include undone moves. Two unsolved attempts draw.</p>
  {!myEntry&&canJoin&&<div className="battle-play"><label>Your name for this result<input value={name} maxLength={30} placeholder={playerId===active.challenge.hostId?active.challenge.hostName:'Friend'} onChange={e=>setName(e.target.value)}/></label><button ref={playButton} className="primary" onClick={()=>setPlaying(true)}>Play this challenge <ArrowRight size={16}/></button></div>}
  {myEntry&&<p className="battle-notice">Your first completed attempt is saved. Share the updated link, or load your friend’s result link above.</p>}{!canJoin&&<p className="battle-notice">Both player slots are filled. You can view this comparison or create a new battle.</p>}
- <div className="battle-share"><label htmlFor="battle-url">{active.entries.length?'Challenge + recorded results link':'Invitation link'}</label><div><input id="battle-url" readOnly value={url} onFocus={e=>e.target.select()}/><button className="battle-secondary" onClick={share}><Copy size={16}/>{copied?'Copied':'Copy link'}</button></div><p>1. Send this link. 2. Your friend plays and copies their updated link. 3. Open that link here to compare. No answers or move sequences are included.</p></div>
- <p className="battle-footnote">Friendly, self-reported results; no live sync or server verification. Battle attempts are stored separately and don’t change Brain Score, streaks or Brain Profile. Only the first completed attempt per player is kept on this device.</p></section>:<div className="battle-empty"><Swords size={36}/><h2>A little friendly competition.</h2><p>Create a challenge or open a friend’s link to get started.</p></div>}
+ <div className="battle-share"><label htmlFor="battle-url">{active.entries.length?'Challenge + recorded results link':'Invitation link'}</label><div><input id="battle-url" readOnly value={url} onFocus={e=>e.target.select()}/><button className="battle-secondary" onClick={share}><Copy size={16}/>{copied?'Copied':'Copy link'}</button></div><p>Scan the QR or send this link. After playing on separate devices, share the updated link or QR back to compare. No answers or move sequences are included.</p></div>
+ <ChallengeQR url={url}/><p className="battle-footnote">Friendly, self-reported results; results sync between tabs on this browser. Automatic cross-device updates require cloud accounts. Battle attempts are stored separately and don’t change Brain Score, streaks or Brain Profile. Only the first completed attempt per player is kept on this device.</p></section>:<div className="battle-empty"><Swords size={36}/><h2>A little friendly competition.</h2><p>Create a challenge or open a friend’s link to get started.</p></div>}
  {playing&&active&&<GameSession key={active.challenge.id} game={active.challenge.game} difficulty={active.challenge.difficulty} seed={active.challenge.seed} mode="battle" version={active.challenge.version} onResult={complete} onClose={()=>{setPlaying(false);playButton.current?.focus();}}/>}
  </section>;
 }

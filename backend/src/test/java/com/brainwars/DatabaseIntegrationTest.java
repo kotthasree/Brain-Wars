@@ -27,4 +27,11 @@ class DatabaseIntegrationTest {
    var result=games.finish(sub,(UUID)session.get("id"),actions);assertThat(result.get("won")).isEqualTo(true);assertThat(result.get("optimalMoves")).isEqualTo(4);assertThat(result.get("totalMoves")).isEqualTo(5);assertThat((Integer)result.get("points")).isLessThan(1000);
   }
  }
+
+ @Test void aFinishedDailyRunInvalidatesAnAlreadyCachedLeaderboard(){
+  String sub="live-score-"+UUID.randomUUID(),name="Live-"+UUID.randomUUID().toString().substring(0,8);games.rename(sub,name);
+  leaderboard.standings();var session=games.start(sub,new GameService.Start("chain","easy","daily","UTC",null));
+  var puzzle=Puzzles.generate("chain",(String)session.get("seed"),"easy",3);var result=games.finish(sub,(UUID)session.get("id"),puzzle.solution().stream().map(v->new Puzzles.Action("move",v)).toList());
+  assertThat(leaderboard.standings()).anySatisfy(row->{assertThat(row.get("name")).isEqualTo(name);assertThat(((Number)row.get("points")).intValue()).isEqualTo(result.get("dailyCredit"));});
+ }
 }

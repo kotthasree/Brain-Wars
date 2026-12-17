@@ -44,3 +44,18 @@ it('gives a non-answer hint in the active round',()=>{
  fireEvent.click(screen.getByRole('button',{name:'Hint'}));expect(document.querySelector('.feedback')?.textContent).toMatch(/Compare|Count|Look|Group|Read/);
  expect(screen.queryByText(/Another accepted combination/)).toBeNull();
 });
+
+it('updates potential score immediately for mistakes and hints, then uses the final result',()=>{
+ const rounds=generateRuleChallenge('live-score','easy');render(<GameSession game="rule" difficulty="easy" mode="practice" seed="live-score" onResult={()=>{}} onClose={()=>{}}/>);
+ const points=()=>Number(screen.getByTestId('live-score').textContent?.replace(/[^0-9]/g,''));
+ const initial=points();expect(initial).toBe(1000);
+ fireEvent.click(sequenceButton(rounds[0].options.find(s=>sequenceKey(s)!==rounds[0].solution)!));expect(points()).toBeLessThan(initial);
+ const beforeHint=points();fireEvent.click(screen.getByRole('button',{name:'Hint'}));expect(points()).toBeLessThan(beforeHint);
+ const beforeUndo=points();fireEvent.click(screen.getByRole('button',{name:'Undo'}));expect(points()).toBe(beforeUndo);
+ for(const p of rounds)fireEvent.click(sequenceButton(p.options.find(s=>sequenceKey(s)===p.solution)!));
+ expect(screen.getByText('Final run score')).toBeTruthy();expect(points()).toBeGreaterThan(0);
+});
+it('updates potential score as time passes in every game',()=>{
+ vi.useFakeTimers();Object.defineProperty(document,'hidden',{configurable:true,value:false});
+ try{for(const game of ['chain','gravity','rule'] as const){const view=render(<GameSession game={game} difficulty="easy" mode="practice" seed="clock" onResult={()=>{}} onClose={()=>{}}/>);const points=()=>Number(screen.getByTestId('live-score').textContent?.replace(/[^0-9]/g,''));const first=points();act(()=>vi.advanceTimersByTime(1000));expect(points()).toBeLessThan(first);view.unmount();}}finally{vi.useRealTimers();}
+});
