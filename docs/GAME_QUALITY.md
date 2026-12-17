@@ -19,3 +19,15 @@ Implemented and verified:
 - The runner now limits test discovery to src/ so ignored publishing checkouts cannot introduce duplicate React runtimes into the suite.
 - New hints solve within the remaining move budget; terminal input is rejected immediately, before a rerender.
 - Retry leases are owned, bounded to unexpired non-battle sessions, and preserve the original seed/version. New practice sessions issue new random seeds.
+
+## Progressive deduction and efficiency scoring (protocol 3)
+
+Rule Hunter runs 3 / 4 / 5 independent rounds on easy / medium / hard. Each round has a different hidden rule. Sequences grow from 3 to 5 positions (hard starts at 4); later rounds draw from advanced rule families. Each round has its own 3-guess warm-up or 2-guess advanced budget. Correct guesses advance immediately; exhausting a round loses the run. Undo works within the current round and never removes its move cost. Retry resets the full ladder.
+
+Hints point toward relevant evidence (positions, repetition counts, symmetry). They never select an answer or display the hidden rule. Clues still contradict every other candidate rule, and exactly one unseen option is accepted.
+
+All three games use the same new scoring policy: quality = round(1000 × min(1, optimalMoves / totalMoves)^1.5 × (0.75 + 0.25 / (1 + seconds / targetSeconds)) / (1 + 0.12 × hints)). Points multiply quality by 1 / 1.25 / 1.5 for difficulty. Losses score zero. Rule Hunter's optimal target is the number of rounds; Chain Reaction and Gravity Shift use exact solver minima. Total moves includes undone actions. Integer rounding means tiny time differences can occasionally tie.
+
+Practice selection compares actual layouts against the last 30 challenges per game and difficulty, with a bounded retry loop. Guest history persists on the device; account history uses server sessions. Daily puzzles intentionally remain stable for the date; Retry intentionally preserves the board; battle invitations preserve their seeded puzzle. Older sessions, links and saved scores retain their original protocol.
+
+Architecture: pure seeded `generateRuleChallenge` assembles rounds; `GameSession` owns per-round UI state and records a chronological proof; Java independently generates and replays the same ladder. Migration V3 allows the new protocol without rewriting old results. TypeScript/Java shared fixtures cover 36 ladders and 36 score combinations across all games.

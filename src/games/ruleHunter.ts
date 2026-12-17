@@ -24,8 +24,8 @@ export function ruleOptions(d:Difficulty,version:1|2=2):SequenceRule[]{
 }
 export function sequenceKey(s:Sequence){return s.join('-');}
 export function describeSequence(s:Sequence){return s.map(c=>colorNames[c]).join(', ');}
-export function generateRule(seed:string,d:Difficulty,version:1|2=2){
- const rng=random(seed+':sequences:v2'),length=d==='easy'?3:d==='medium'?4:5;
+export function generateRule(seed:string,d:Difficulty,version:1|2=2,lengthOverride?:number){
+ const rng=random(seed+':sequences:v2'),length=lengthOverride??(d==='easy'?3:d==='medium'?4:5);
  const patterns:Sequence[]=Array.from({length:4**length},(_,i)=>Array.from({length},(_,j)=>Math.floor(i/4**j)%4));
  const shuffle=<T,>(items:T[])=>{const a=[...items];for(let i=a.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
  const candidates=ruleOptions(d,version),rule=candidates[Math.floor(rng()*candidates.length)],pool=shuffle(patterns);
@@ -40,4 +40,37 @@ export function generateRule(seed:string,d:Difficulty,version:1|2=2){
  const solution=sequenceKey(correct);
  const hint=pool.find(p=>rule.test(p)&&!examples.includes(p)&&!options.includes(p))??examples.find(p=>rule.test(p))!;
  return {rule,candidates,examples,options,solution,hint,limit:d==='easy'?3:2};
+}
+
+// A challenge is a ladder of independent deductions; old links retain their single round.
+export function generateRuleChallenge(seed:string,d:Difficulty,version:1|2|3=3){
+ if(version<3)return [generateRule(seed,d,version as 1|2)];
+ const stages:Difficulty[]=d==='easy'?['easy','medium','hard']:d==='medium'?['easy','medium','hard','hard']:['medium','hard','hard','hard','hard'];
+ const used=new Set<string>();
+ return stages.map((stage,index)=>{
+  for(let attempt=0;attempt<100;attempt++){
+   const round=generateRule(`${seed}:round:${index}:${attempt}`,stage,2,Math.min(5,(d==='hard'?4:3)+index));
+   if(used.has(round.rule.id))continue;
+   used.add(round.rule.id);
+   return {...round,stage,limit:stage==='easy'?3:2};
+  }
+  throw new Error('Unable to generate distinct rules');
+ });
+}
+export function deductionHint(round:ReturnType<typeof generateRule>,step:number){
+ // Direct attention to evidence, without identifying a rule or selecting an option.
+ const focus:Record<string,string>={
+  'matching-ends':'Compare the first and last positions in both accepted and rejected examples.',
+  'matching-start':'Look at the first two positions. Test your idea against a rejected example.',
+  'matching-finish':'Compare the final two positions, then check the beginning.',
+  'all-different':'Count distinct colors rather than focusing on the names of the colors.',
+  'all-same':'Count how many distinct colors occur in each example.',
+  'two-colors':'Group examples by their number of distinct colors. Order may be a distraction.',
+  alternating:'Compare positions two places apart. Check whether the same structure continues.',
+  palindrome:'Read an accepted example from both ends toward the center.',
+  pairs:'Group neighboring positions into blocks of two, starting at the left.',
+  'one-pair':'Count how often each color appears; compare repeated colors with unique colors.',
+  'unique-middle':'Locate the middle position and count other occurrences of its color.',
+ };
+ return step%2===1?'Form a hypothesis from the accepted examples, then try to disprove it using a rejected example. Color names are interchangeable.':focus[round.rule.id];
 }

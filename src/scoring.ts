@@ -11,6 +11,13 @@ const tiers={easy:0,medium:1,hard:2};
 const clamp=(n:number)=>Math.max(0,Math.min(1,n));
 export function scoreResult(result:Result){
  const tier=tiers[result.difficulty],benchmark=benchmarks[result.game];
+ if(result.puzzleVersion===3){
+  const efficiency=result.won?clamp(Math.max(1,result.optimalMoves??1)/Math.max(1,result.totalMoves??result.moves)):0;
+  const speed=result.won?1/(1+Math.max(0,result.seconds)/benchmark.seconds[tier]):0;
+  const quality=result.won?Math.round(1000*efficiency**1.5*(0.75+0.25*speed)/(1+0.12*result.hints)):0;
+  return {points:Math.round(quality*[1,1.25,1.5][tier]),performance:Math.round(quality/10),speed:Math.round(speed*100)};
+ }
+
  const attempts=Math.max(1,result.totalMoves??result.moves);
  const optimal=Math.max(1,result.optimalMoves??benchmark.moves[tier]);
  const accuracy=result.won?(result.game==='rule'?1/attempts:1):0;

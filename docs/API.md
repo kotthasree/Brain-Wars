@@ -6,7 +6,7 @@ All /api routes require `Authorization: Bearer <Cognito access token>`. ID token
 | GET | /api/me | `{name}` |
 | PATCH | /api/me | `{name}` (1–30 nonblank characters) |
 | GET | /api/results | Array of current subject's results, excluding battles |
-| POST | /api/sessions | `{game,difficulty,mode,zone,battleId:null}` → `{id,seed,game,difficulty,mode,version:2}` (existing battles may return version 1) |
+| POST | /api/sessions | `{game,difficulty,mode,zone,battleId:null}` → `{id,seed,game,difficulty,mode,version:3}` (existing battles may return version 1 or 2) |
 | POST | /api/sessions/{id}/retry | New owned, unexpired non-battle lease preserving seed and puzzle version |
 | POST | /api/sessions/{id}/finish | `{actions:[{type,value?}]}` → server-verified result |
 | GET | /api/leaderboard | Top 50 `{name,points}` rows, cached 30s |
@@ -22,4 +22,4 @@ Result fields: id/game/difficulty/mode/date/won/seconds/moves/totalMoves/hints/o
 
 Statuses: 401 invalid/missing auth; 403 disallowed CORS; 404 missing or non-owned session; 409 full/completed battle; 410 expired session; 413 oversized body; 429 start request limit; 503 session-start service unavailable if Redis is down. Errors include a message for domain validation. No health details or credentials are exposed by the public liveness/readiness endpoints.
 
-New sessions use protocol 2. SQL migration V2 retains protocol 1 on existing records. The API replays each session using its stored version; old links and in-flight sessions are not silently changed.
+New sessions use protocol 3. SQL migrations V2 and V3 preserve the version on existing records. Protocol 3 Rule Hunter advances automatically after each correct guess, uses per-round guess limits, and rejects undo across a completed round. All games use efficiency-led scoring. Practice sessions avoid the last 30 actual layouts for the same account/game/difficulty. The API replays each session using its stored version; old links and in-flight sessions are not silently changed.

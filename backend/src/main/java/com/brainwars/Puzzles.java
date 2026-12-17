@@ -25,19 +25,63 @@ public final class Puzzles {
  static long distinct(int[] a){return Arrays.stream(a).distinct().count();}
  static List<Predicate<int[]>> rules(String d){List<Predicate<int[]>> all=new ArrayList<>();all.add(s->s[0]==s[s.length-1]&&s[1]!=s[0]);all.add(s->s[0]==s[1]&&s[0]!=s[s.length-1]);all.add(s->s[s.length-2]==s[s.length-1]&&s[0]!=s[s.length-1]);if(d.equals("easy"))all.add(s->distinct(s)==s.length);all.add(s->distinct(s)==1);all.add(s->distinct(s)==2);if(!d.equals("easy")){all.add(s->{if(s[0]==s[1])return false;for(int i=0;i<s.length;i++)if(s[i]!=s[i%2])return false;return true;});all.add(s->{if(distinct(s)<=1)return false;for(int i=0;i<s.length;i++)if(s[i]!=s[s.length-1-i])return false;return true;});all.add(s->{if(s[0]==s[2])return false;for(int i=0;i<s.length;i++)if(s[i]!=s[i/2*2])return false;return true;});all.add(s->distinct(s)==s.length-1);all.add(s->Arrays.stream(s).filter(v->v==s[s.length/2]).count()==1);}return all;}
  static Puzzle rule(String seed,String difficulty){return rule(seed,difficulty,1);}
- static Puzzle rule(String seed,String difficulty,int version){Random r=new Random(seed+":sequences:v2");int n=3+tier(difficulty);List<int[]> pool=new ArrayList<>();for(int i=0;i<(int)Math.pow(4,n);i++){int[] a=new int[n];for(int j=0;j<n;j++)a[j]=i/(int)Math.pow(4,j)%4;pool.add(a);}List<Predicate<int[]>> candidates=new ArrayList<>(rules(difficulty));if(version==2&&!difficulty.equals("easy")){if(difficulty.equals("hard"))candidates=new ArrayList<>(candidates.subList(candidates.size()-5,candidates.size()));else candidates.remove(3);}Predicate<int[]> rule=candidates.get((int)(r.next()*candidates.size()));shuffle(pool,r);List<int[]> examples=new ArrayList<>();for(boolean accepted:List.of(true,false))examples.addAll(pool.stream().filter(p->rule.test(p)==accepted).limit(2).toList());for(Predicate<int[]> other:candidates)if(other!=rule&&examples.stream().noneMatch(p->other.test(p)!=rule.test(p)))pool.stream().filter(p->other.test(p)!=rule.test(p)).findFirst().ifPresent(examples::add);List<int[]> unseen=pool.stream().filter(p->!examples.contains(p)).toList();int[] correct=unseen.stream().filter(rule).findFirst().orElseThrow();List<int[]> options=new ArrayList<>();options.add(correct);options.addAll(unseen.stream().filter(rule.negate()).limit(3).toList());shuffle(options,r);return new Puzzle("rule",n,new int[0],new int[0],new int[0],difficulty.equals("easy")?3:2,1,List.of(sequence(correct)),examples,examples.stream().map(rule::test).toList(),options.stream().map(Puzzles::sequence).toList());}
+ static Puzzle rule(String seed,String difficulty,int version){return rule(seed,difficulty,version,3+tier(difficulty));}
+ static Puzzle rule(String seed,String difficulty,int version,int n){Random r=new Random(seed+":sequences:v2");List<int[]> pool=new ArrayList<>();for(int i=0;i<(int)Math.pow(4,n);i++){int[] a=new int[n];for(int j=0;j<n;j++)a[j]=i/(int)Math.pow(4,j)%4;pool.add(a);}List<Predicate<int[]>> candidates=new ArrayList<>(rules(difficulty));if(version==2&&!difficulty.equals("easy")){if(difficulty.equals("hard"))candidates=new ArrayList<>(candidates.subList(candidates.size()-5,candidates.size()));else candidates.remove(3);}Predicate<int[]> rule=candidates.get((int)(r.next()*candidates.size()));shuffle(pool,r);List<int[]> examples=new ArrayList<>();for(boolean accepted:List.of(true,false))examples.addAll(pool.stream().filter(p->rule.test(p)==accepted).limit(2).toList());for(Predicate<int[]> other:candidates)if(other!=rule&&examples.stream().noneMatch(p->other.test(p)!=rule.test(p)))pool.stream().filter(p->other.test(p)!=rule.test(p)).findFirst().ifPresent(examples::add);List<int[]> unseen=pool.stream().filter(p->!examples.contains(p)).toList();int[] correct=unseen.stream().filter(rule).findFirst().orElseThrow();List<int[]> options=new ArrayList<>();options.add(correct);options.addAll(unseen.stream().filter(rule.negate()).limit(3).toList());shuffle(options,r);return new Puzzle("rule",n,new int[0],new int[0],new int[0],difficulty.equals("easy")?3:2,1,List.of(sequence(correct)),examples,examples.stream().map(rule::test).toList(),options.stream().map(Puzzles::sequence).toList());}
  public static Puzzle generate(String game,String seed,String difficulty){tier(difficulty);return switch(game){case "chain"->chain(seed,difficulty);case "gravity"->gravity(seed,difficulty);case "rule"->rule(seed,difficulty);default->throw new IllegalArgumentException("Invalid game");};}
  public static Puzzle generate(String game,String seed,String difficulty,int version){
   if(version==1)return generate(game,seed,difficulty);
-  if(version!=2)throw new IllegalArgumentException("Unsupported puzzle version");
-  return switch(game){case "chain"->QualityPuzzles.chain(seed,difficulty);case "gravity"->QualityPuzzles.gravity(seed,difficulty);case "rule"->rule(seed,difficulty,2);default->throw new IllegalArgumentException("Invalid game");};
+  if(version!=2&&version!=3)throw new IllegalArgumentException("Unsupported puzzle version");
+  return switch(game){case "chain"->QualityPuzzles.chain(seed,difficulty);case "gravity"->QualityPuzzles.gravity(seed,difficulty);case "rule"->version==3?ruleChallenge(seed,difficulty):rule(seed,difficulty,2);default->throw new IllegalArgumentException("Invalid game");};
  }
  public record Action(String type,String value){}
  public record Outcome(boolean won,int moves,int totalMoves,int hints,int optimalMoves){}
- public static Outcome replay(Puzzle p,List<Action> actions){if(actions==null||actions.size()>1000)throw new IllegalArgumentException("At most 1000 actions allowed");List<int[]> history=new ArrayList<>();history.add(p.board.clone());List<String> guesses=new ArrayList<>();int total=0,hints=0;boolean won=false;int moves=0;
+ public static Outcome replay(Puzzle p,List<Action> actions){if(p.game.equals("rule")&&p.optimal>1)return replayRounds(p,actions);if(actions==null||actions.size()>1000)throw new IllegalArgumentException("At most 1000 actions allowed");List<int[]> history=new ArrayList<>();history.add(p.board.clone());List<String> guesses=new ArrayList<>();int total=0,hints=0;boolean won=false;int moves=0;
   for(Action action:actions){if(won||moves>=p.limit)throw new IllegalArgumentException("Actions after game ended");if(action==null||action.type==null)throw new IllegalArgumentException("Invalid action");switch(action.type){case "hint"->hints++;case "undo"->{if(p.game.equals("rule")){if(guesses.isEmpty())throw new IllegalArgumentException("Nothing to undo");guesses.remove(guesses.size()-1);}else{if(history.size()==1)throw new IllegalArgumentException("Nothing to undo");history.remove(history.size()-1);}}case "move"->{int[] board=history.get(history.size()-1);int[] next;if(p.game.equals("chain")){try{next=chainMove(board,p.n,Integer.parseInt(action.value));}catch(NumberFormatException e){throw new IllegalArgumentException("Invalid cell");}}else if(p.game.equals("gravity"))next=gravityMove(p,board,action.value);else throw new IllegalArgumentException("Use guess actions");if(Arrays.equals(board,next))throw new IllegalArgumentException("Move has no effect");history.add(next);total++;}case "guess"->{if(!p.game.equals("rule")||!p.options.contains(action.value)||guesses.contains(action.value))throw new IllegalArgumentException("Invalid guess");guesses.add(action.value);total++;}default->throw new IllegalArgumentException("Invalid action type");}
    moves=p.game.equals("rule")?guesses.size():history.size()-1;won=p.game.equals("rule")?guesses.contains(p.solution.get(0)):clear(history.get(history.size()-1),p.game.equals("chain")?0:-1);
   }if(!won&&moves<p.limit)throw new IllegalArgumentException("Puzzle is not finished");return new Outcome(won,moves,total,hints,p.optimal);
+ }
+
+ static Puzzle ruleChallenge(String seed,String difficulty){
+  List<String> stages=switch(difficulty){case "easy"->List.of("easy","medium","hard");case "medium"->List.of("easy","medium","hard","hard");case "hard"->List.of("medium","hard","hard","hard","hard");default->throw new IllegalArgumentException("Invalid difficulty");};
+  Set<Integer> used=new HashSet<>();List<String> solutions=new ArrayList<>(),options=new ArrayList<>();int[] limits=new int[stages.size()];
+  for(int i=0;i<stages.size();i++)for(int attempt=0;attempt<100;attempt++){
+   String roundSeed=seed+":round:"+i+":"+attempt,stage=stages.get(i);Random r=new Random(roundSeed+":sequences:v2");int count=stage.equals("easy")?6:stage.equals("medium")?9:5;
+   int selected=(int)(r.next()*count),identity=stage.equals("hard")?selected+6:stage.equals("medium")?(selected>=4?selected+2:selected==3?5:selected):selected;
+   if(!used.add(identity))continue;
+   Puzzle round=rule(roundSeed,stage,2,Math.min(5,(difficulty.equals("hard")?4:3)+i));solutions.add(round.solution.get(0));options.addAll(round.options);limits[i]=round.limit;break;
+  }
+  if(solutions.size()!=stages.size())throw new IllegalStateException("Cannot generate distinct rules");
+  return new Puzzle("rule",0,limits,new int[0],new int[0],Arrays.stream(limits).sum(),stages.size(),solutions,List.of(),List.of(),options);
+ }
+ static Outcome replayRounds(Puzzle p,List<Action> actions){
+  if(actions==null||actions.size()>1000)throw new IllegalArgumentException("At most 1000 actions allowed");
+  int round=0,total=0,hints=0,completed=0;List<String> guesses=new ArrayList<>();boolean lost=false;
+  for(Action action:actions){
+   if(round==p.optimal||lost)throw new IllegalArgumentException("Actions after game ended");
+   if(action==null||action.type==null)throw new IllegalArgumentException("Invalid action");
+   switch(action.type){
+    case "hint"->hints++;
+    case "undo"->{if(guesses.isEmpty())throw new IllegalArgumentException("Nothing to undo");guesses.remove(guesses.size()-1);}
+    case "guess"->{if(!p.options.subList(round*4,round*4+4).contains(action.value)||guesses.contains(action.value))throw new IllegalArgumentException("Invalid guess");guesses.add(action.value);total++;
+     if(action.value.equals(p.solution.get(round))){completed+=guesses.size();guesses.clear();round++;}else if(guesses.size()>=p.board[round])lost=true;
+    }
+    default->throw new IllegalArgumentException("Invalid action type");
+   }
+  }
+  if(round<p.optimal&&!lost)throw new IllegalArgumentException("Puzzle is not finished");
+  return new Outcome(round==p.optimal,completed+guesses.size(),total,hints,p.optimal);
+ }
+
+ static String fingerprint(String game,String difficulty,String seed,int version){
+  Puzzle p=generate(game,seed,difficulty,version);int[] walls=p.walls.clone();Arrays.sort(walls);
+  return p.n+":"+key(p.board)+":"+key(walls)+":"+key(p.targets)+":"+(game.equals("rule")?p.options.toString():"");
+ }
+ public static int score(String game,String difficulty,Outcome o,int seconds,int version){
+  if(version<3)return score(game,difficulty,o,seconds);
+  if(!o.won)return 0;int tier=tier(difficulty);int[] times=game.equals("gravity")?new int[]{90,180,300}:new int[]{60,120,180};
+  double efficiency=Math.min(1,Math.max(1,o.optimalMoves)/(double)Math.max(1,o.totalMoves));double speed=1/(1+Math.max(0,seconds)/(double)times[tier]);
+  long quality=Math.round(1000*Math.pow(efficiency,1.5)*(.75+.25*speed)/(1+.12*o.hints));
+  return (int)Math.round(quality*new double[]{1,1.25,1.5}[tier]);
  }
  public static int score(String game,String difficulty,Outcome o,int seconds){if(!o.won)return 0;int tier=tier(difficulty);int[] times=game.equals("gravity")?new int[]{90,180,300}:new int[]{60,120,180};double attempts=Math.max(1,o.totalMoves);long quality=Math.round(400+200*(game.equals("rule")?1/attempts:1)+200*Math.min(1,o.optimalMoves/attempts)+150*Math.min(1,times[tier]/(double)Math.max(1,seconds))+50/(1.0+o.hints));return (int)Math.round(quality*new double[]{1,1.25,1.5}[tier]);}
 }

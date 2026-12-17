@@ -68,3 +68,5 @@ Keyboard: Tab/Enter operates controls, arrow keys tilt Gravity Shift, Escape clo
 Chain Reaction now requires at least 4/9/16 moves on easy/medium/hard, with mixed-charge clusters and exact shortest solutions. Gravity Shift requires at least 4/7/10 tilts; certified fallback boards meet the same floors. Hard Rule Hunter uses the advanced rule family. Existing version-1 battle links remain playable.
 
 **Retry board** restores the current challenge. **New puzzle** creates a fresh practice board; daily games offer **New practice puzzle** so you are never stuck replaying the daily seed. Battle boards remain fixed for both players. See [docs/GAME_QUALITY.md](docs/GAME_QUALITY.md) for the audit and regression coverage.
+
+Rule Hunter now offers 3/4/5 progressive rounds. New runs in every game use solver-based move efficiency, time and hints for scoring. Practice avoids the last 30 actual layouts per game/difficulty; Retry and daily puzzles deliberately preserve their challenge. See [game quality](docs/GAME_QUALITY.md) for the formula and version compatibility.

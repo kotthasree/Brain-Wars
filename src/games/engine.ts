@@ -8,7 +8,7 @@ export {solveChain as chainSolution} from './chain';
 export {chainSolution as legacyChainSolution} from './legacy';
 import {generateChainV2} from './chain';
 import {generateChain as generateLegacyChain,generateGravity as generateLegacyGravity} from './legacy';
-export type PuzzleVersion=1|2;
+export type PuzzleVersion=1|2|3;
 export function generateChain(seed:string,d:Difficulty,version:PuzzleVersion=2){return version===1?generateLegacyChain(seed,d):generateChainV2(seed,d);}
 export type Direction='up'|'right'|'down'|'left';
 export const directions:Direction[]=['up','right','down','left'];

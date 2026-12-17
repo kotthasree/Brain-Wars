@@ -24,3 +24,19 @@ describe('persisted scoring data',()=>{
  it('preserves results and scoring after a local storage round trip',()=>{const memory=new Map<string,string>();vi.stubGlobal('localStorage',{getItem:(key:string)=>memory.get(key)??null,setItem:(key:string,value:string)=>memory.set(key,value)});saveResult(run());saveResult(run({id:'duplicate'}));saveResult(run({id:'practice',mode:'practice'}));const stored=loadResults();expect(stored).toHaveLength(2);expect(brainScore(stored)).toBe(1000);expect(brainProfile(stored).rows[0].samples).toBe(2);});
  it('recovers from corrupt storage and filters invalid records',()=>{vi.stubGlobal('localStorage',{getItem:()=>'{'});expect(loadResults()).toEqual([]);vi.stubGlobal('localStorage',{getItem:()=>JSON.stringify([run(),{id:'bad',game:'rule',seconds:2}])});expect(loadResults()).toEqual([run()]);});
 });
+
+describe('efficiency scoring for every new game',()=>{
+ for(const game of ['chain','gravity','rule'] as const)it(`${game}: each extra move, undone move, second and hint costs points`,()=>{
+  const base=run({game,puzzleVersion:3,optimalMoves:4,totalMoves:4,moves:4,seconds:30});
+  const score=(change:Partial<Result>={})=>scoreResult({...base,...change}).points;
+  expect(score({totalMoves:5})).toBeLessThan(score()-150);
+  expect(score({totalMoves:6})).toBeLessThan(score({totalMoves:5}));
+  expect(score({seconds:31})).toBeLessThan(score());
+  expect(score({seconds:90})).toBeLessThan(score({seconds:31}));
+  expect(score({hints:1})).toBeLessThan(score());
+  expect(score({moves:3,totalMoves:5})).toBe(score({moves:4,totalMoves:5}));
+  expect(score({won:false})).toBe(0);
+  expect(score({seconds:0})).toBe(1000);
+ });
+ it('preserves scores earned under previous rules',()=>{expect(scoreResult(run({puzzleVersion:2})).points).toBe(1000);expect(scoreResult(run({puzzleVersion:3})).points).toBeLessThan(1000);});
+});
