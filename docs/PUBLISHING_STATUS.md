@@ -2,7 +2,8 @@
 
 - GitHub target approved by owner: **kotthasree/Brain-Wars**, public.
 - Local project committed on main; origin configured as https://github.com/kotthasree/Brain-Wars.git.
-- GitHub repository creation and push are pending browser sign-in. Do not claim they are complete.
+- Public GitHub repository created successfully: https://github.com/kotthasree/Brain-Wars.
+- Pushing source is pending Git authorization on this computer. Browser sign-in is complete, but Git has no saved credential.
 - Vercel import is next, after the GitHub push; use guest mode with cloud environment values empty.
 - ChatGPT Sites guest version deployed successfully, owner-private:
   https://brain-wars-kotthasree.acutegrape128.chatgpt.site
