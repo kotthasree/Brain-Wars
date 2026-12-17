@@ -1,0 +1,5 @@
+import {it,expect} from 'vitest';
+import fixtures from '../../backend/src/test/resources/puzzle-quality-parity.json';
+import {generateChain,generateGravity,generateRule,type Difficulty} from './engine';
+import {certifiedGravityPuzzle} from './gravity';
+it('freezes protocol-2 generation and fallback transformations for Java parity',()=>{for(const f of fixtures){const d=f.difficulty as Difficulty;if(f.game==='chain'){const p=generateChain(f.seed,d,2);expect(p.board).toEqual(f.board);expect(p.solution.map(String)).toEqual(f.solution);expect(p.limit).toBe(f.limit);}else if(f.game==='gravity'){const p='kind' in f?certifiedGravityPuzzle(f.seed,d):generateGravity(f.seed,d,2);expect(p.balls).toEqual(f.board);expect(p.walls).toEqual(f.walls);expect(p.targets).toEqual(f.targets);expect(p.solution).toEqual(f.solution);expect(p.limit).toBe(f.limit);}else{const p=generateRule(f.seed,d,2);expect(p.examples).toEqual(f.examples);expect(p.options.map(s=>s.join('-'))).toEqual(f.options);expect([p.solution]).toEqual(f.solution);expect(p.limit).toBe(f.limit);}}});

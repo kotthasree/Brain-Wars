@@ -2,7 +2,7 @@ import {random,type Difficulty} from './engine';
 export type Sequence = number[];
 export const colorNames = ['red','blue','green','yellow'];
 export interface SequenceRule {id:string;test:(sequence:Sequence)=>boolean}
-export function ruleOptions(d:Difficulty):SequenceRule[]{
+export function ruleOptions(d:Difficulty,version:1|2=2):SequenceRule[]{
  const basic:SequenceRule[]=[
   {id:'matching-ends',test:s=>s[0]===s[s.length-1]&&s[1]!==s[0]},
   {id:'matching-start',test:s=>s[0]===s[1]&&s[0]!==s[s.length-1]},
@@ -19,15 +19,16 @@ export function ruleOptions(d:Difficulty):SequenceRule[]{
   {id:'one-pair',test:s=>new Set(s).size===s.length-1},
   {id:'unique-middle',test:s=>s.filter(v=>v===s[Math.floor(s.length/2)]).length===1},
  ];
- return [...basic.filter(r=>r.id!=='all-different'),...advanced];
+ if(version===2&&d==='hard')return advanced;
+ return [...basic.filter(r=>r.id!=='all-different'&&(version===1||r.id!=='all-same')),...advanced];
 }
 export function sequenceKey(s:Sequence){return s.join('-');}
 export function describeSequence(s:Sequence){return s.map(c=>colorNames[c]).join(', ');}
-export function generateRule(seed:string,d:Difficulty){
+export function generateRule(seed:string,d:Difficulty,version:1|2=2){
  const rng=random(seed+':sequences:v2'),length=d==='easy'?3:d==='medium'?4:5;
  const patterns:Sequence[]=Array.from({length:4**length},(_,i)=>Array.from({length},(_,j)=>Math.floor(i/4**j)%4));
  const shuffle=<T,>(items:T[])=>{const a=[...items];for(let i=a.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
- const candidates=ruleOptions(d),rule=candidates[Math.floor(rng()*candidates.length)],pool=shuffle(patterns);
+ const candidates=ruleOptions(d,version),rule=candidates[Math.floor(rng()*candidates.length)],pool=shuffle(patterns);
  const examples:Sequence[]=[];
  for(const accepted of [true,false])examples.push(...pool.filter(p=>rule.test(p)===accepted).slice(0,2));
  // Every alternative in the generator's rule family must be contradicted by evidence.

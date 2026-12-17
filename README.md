@@ -54,7 +54,7 @@ terraform -chdir=infra init -backend=false
 terraform -chdir=infra validate
 ```
 
-Java and TypeScript share 54 frozen puzzle fixtures. Tests cover generation, solutions, scoring, streaks, battle links, JWT claims, CORS, authenticated request scoping, SQL migrations, ownership, idempotent completion and persistent battles. Database tests are enabled in GitHub CI and skipped locally unless explicitly enabled.
+Java and TypeScript share 54 frozen legacy fixtures plus 78 protocol-2 quality and fallback fixtures. Tests cover generation, solutions, scoring, streaks, battle links, JWT claims, CORS, authenticated request scoping, SQL migrations, ownership, idempotent completion and persistent battles. Database tests are enabled in GitHub CI and skipped locally unless explicitly enabled.
 
 Game rules and original plan: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). Full-stack design: [docs/FULL_STACK_PLAN.md](docs/FULL_STACK_PLAN.md).
 
@@ -62,3 +62,9 @@ Game rules and original plan: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). Full
 Daily first wins earn Brain Score. Practice contributes to Brain Profile. Battle results remain separate from daily score and profile. Empty profile categories show no invented values. Profile percentages reflect game performance, not IQ. Signed-in elapsed time is measured by the server and includes time away from the tab. Legal-action replay validates solutions but does not prove human play or provide bot detection.
 
 Keyboard: Tab/Enter operates controls, arrow keys tilt Gravity Shift, Escape closes games. Colors include text/symbol alternatives; reduced motion is respected.
+
+
+## Puzzle quality and replay controls
+Chain Reaction now requires at least 4/9/16 moves on easy/medium/hard, with mixed-charge clusters and exact shortest solutions. Gravity Shift requires at least 4/7/10 tilts; certified fallback boards meet the same floors. Hard Rule Hunter uses the advanced rule family. Existing version-1 battle links remain playable.
+
+**Retry board** restores the current challenge. **New puzzle** creates a fresh practice board; daily games offer **New practice puzzle** so you are never stuck replaying the daily seed. Battle boards remain fixed for both players. See [docs/GAME_QUALITY.md](docs/GAME_QUALITY.md) for the audit and regression coverage.

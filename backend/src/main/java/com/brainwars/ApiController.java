@@ -17,6 +17,7 @@ public class ApiController {
  @PatchMapping("/me") Map<String,Object> rename(@AuthenticationPrincipal Jwt jwt,@Valid @RequestBody Name request){games.rename(jwt.getSubject(),request.name);return games.me(jwt.getSubject());}
  @GetMapping("/results") List<Map<String,Object>> results(@AuthenticationPrincipal Jwt jwt){return games.results(jwt.getSubject());}
  @PostMapping("/sessions") Map<String,Object> start(@AuthenticationPrincipal Jwt jwt,@RequestBody GameService.Start request){return games.start(jwt.getSubject(),request);}
+ @PostMapping("/sessions/{id}/retry") Map<String,Object> retry(@AuthenticationPrincipal Jwt jwt,@PathVariable UUID id){return games.retry(jwt.getSubject(),id);}
  @PostMapping("/sessions/{id}/finish") Map<String,Object> finish(@AuthenticationPrincipal Jwt jwt,@PathVariable UUID id,@Valid @RequestBody Finish request){return games.finish(jwt.getSubject(),id,request.actions);}
  @GetMapping("/leaderboard") List<Map<String,Object>> leaderboard(){return leaderboard.standings();}
  @PostMapping("/battles") Map<String,Object> battle(@AuthenticationPrincipal Jwt jwt,@Valid @RequestBody BattleRequest request){return games.createBattle(jwt.getSubject(),request.game,request.difficulty);}
