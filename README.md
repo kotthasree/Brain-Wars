@@ -1,9 +1,9 @@
 # Brain Wars
 **Think. Solve. Conquer.**
 
-[Play the public live demo](https://brain-wars-one.vercel.app/) · [GitHub repository](https://github.com/kotthasree/Brain-Wars)
+[Public live demo — Vercel](https://brain-wars-one.vercel.app/) · [Public live demo — ChatGPT Site](https://brain-wars-kotthasree.acutegrape128.chatgpt.site/) · [GitHub repository](https://github.com/kotthasree/Brain-Wars)
 
-An additional [ChatGPT Sites deployment](https://brain-wars-kotthasree.acutegrape128.chatgpt.site) is currently owner-private. Use the Vercel demo above for public access. Each deployment stores guest progress independently in your browser.
+Both live demos are public: anyone with either link can open and play Brain Wars. Each deployment stores guest progress independently in your browser.
 
 Three playable puzzles—Chain Reaction, Gravity Shift and Rule Hunter—with daily/practice challenges, hints, undo, responsive dark UI, Brain Score, Brain Profile and Brain Battles.
 
