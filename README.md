@@ -115,3 +115,5 @@ Running scores now update while you play. Brain Battle includes scan-to-play QR 
 Statistics now owns filtered activity, daily score trends, per-game outcomes and challenge history. Brain Profile separately presents measured strengths, skill bars and evidence-based practice suggestions. Both use saved daily/practice results; unplayed games and early samples are explicitly labelled. See [analytics](docs/ANALYTICS.md).
 
 Practice provides extra moves for experimentation and optional adaptive difficulty based on recent distinct practice results. Each game progresses independently up to Hard. Daily and battle budgets are unchanged. See [practice policy](docs/GAME_QUALITY.md#extended-and-adaptive-practice) for the promotion thresholds and repeat-protection limits.
+
+For accelerated two-hour continuous-practice simulations of all three games, run `pnpm test:practice`. See the [practice soak-test report](docs/PRACTICE_SOAK_TEST.md) for scenarios, results and limits.
