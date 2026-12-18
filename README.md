@@ -1,7 +1,9 @@
 # Brain Wars
 **Think. Solve. Conquer.**
 
-[Play the live guest version](https://brain-wars-one.vercel.app/) · [GitHub repository](https://github.com/kotthasree/Brain-Wars)
+[Play the public live demo](https://brain-wars-one.vercel.app/) · [GitHub repository](https://github.com/kotthasree/Brain-Wars)
+
+An additional [ChatGPT Sites deployment](https://brain-wars-kotthasree.acutegrape128.chatgpt.site) is currently owner-private. Use the Vercel demo above for public access. Each deployment stores guest progress independently in your browser.
 
 Three playable puzzles—Chain Reaction, Gravity Shift and Rule Hunter—with daily/practice challenges, hints, undo, responsive dark UI, Brain Score, Brain Profile and Brain Battles.
 
@@ -14,19 +16,54 @@ Three playable puzzles—Chain Reaction, Gravity Shift and Rule Hunter—with da
 - Vercel frontend; AWS ECS Fargate, RDS, ElastiCache, ECR and Cognito infrastructure in Terraform
 - GitHub Actions CI and OIDC-based API deployment
 
-Guest mode runs without cloud credentials. Signed-in games submit action logs to the API for replay and server scoring. Account history syncs across devices; online battles use shared IDs and persistent comparison results. Guest history and offline link battles are preserved separately and never uploaded as ranked scores.
+The public demo runs in **guest mode**, without a hosted backend or enabled sign-in. All three games, daily/practice challenges, scoring, statistics, Brain Profile and QR/link battle invitations work locally. Guest progress stays in local storage in that browser; it does not sync across devices. Guest opponents exchange result links to compare results.
+
+The optional backend source supports Cognito authentication, action-log replay, server scoring, account history and persistent online battles when separately configured and deployed. Guest history and offline link battles remain separate and are never uploaded as ranked scores.
 
 ## Frontend quick start
+
+### Prerequisites
+
+- [Node.js](https://nodejs.org/) **24 or newer** (Node 24 matches the deployment configuration).
+- [pnpm](https://pnpm.io/installation) **11.25.0**.
+- [Git](https://git-scm.com/downloads).
+
+No AWS account, database, Docker or sign-in is needed to play locally. If pnpm is missing, install it after installing Node:
+
 ```sh
+npm install --global pnpm@11.25.0
+```
+
+### Clone and run
+
+```sh
+git clone https://github.com/kotthasree/Brain-Wars.git
+cd Brain-Wars
 pnpm install --frozen-lockfile
+cp .env.example .env
 pnpm dev
 ```
 
-Requires Node 24 and pnpm 11.25. The current Codex desktop shell may select ChatGPT.app's embedded Node; if native build tools fail macOS library validation, use a normal Node installation or the bundled development runtime:
+Open **http://localhost:5173**. If that port is busy, Vite prints the actual address in your terminal. Stop the server with **Ctrl+C**.
+
+Leave all values in `.env` empty for guest mode. Copying this file is optional; empty or absent configuration both use guest mode. On Windows PowerShell, use `Copy-Item .env.example .env` instead of `cp`.
+
+### Tests and production build
 
 ```sh
-export PATH="$HOME/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin:$PATH"
+pnpm test
+pnpm build
+pnpm exec vite preview --host 127.0.0.1
 ```
+
+The build writes static files to `dist/`. The preview normally runs at **http://127.0.0.1:4173**; use the address printed in the terminal. Preview is for checking the build locally.
+
+### Troubleshooting
+
+- Check `node --version` and `pnpm --version` if installation fails. Use the versions above and keep the committed lockfile.
+- If sign-in appears unavailable, that is expected in guest mode. Remove any placeholder API/Cognito values from `.env` and restart Vite.
+- Clearing browser storage removes guest progress. A different browser or deployment URL has its own progress.
+- **Retry board** intentionally repeats the current puzzle. Choose **New puzzle** in practice for a fresh challenge; daily and battle puzzles stay fixed.
 
 ## Deploy without an AWS account
 
@@ -40,6 +77,8 @@ cp backend/.env.example backend/.env
 # Replace local passwords and Cognito values, then:
 docker compose --env-file backend/.env up --build
 ```
+
+This optional path requires Docker with Compose and real Cognito configuration; the example placeholders cannot enable authentication. Compose starts the API on `http://localhost:8080`, PostgreSQL and Redis. Configure the frontend's four `VITE_*` variables using [.env.example](.env.example), allow `http://localhost:5173` in the backend/Cognito settings, and restart Vite. Follow the deployment guide for the complete callback and logout configuration. Stop the services with `docker compose --env-file backend/.env down` (database volumes are retained). Java 17 and Maven are needed only if building or testing the backend outside Docker; Terraform is needed only for the optional infrastructure workflow.
 
 The source is published on GitHub and the guest frontend is deployed on Vercel. AWS resources have not been provisioned. Real AWS/Cognito configuration is required to activate cloud mode. Terraform uses existing VPC/subnets, private-subnet egress, an ACM certificate and a GitHub OIDC provider; see the deployment guide for bootstrap ordering.
 
