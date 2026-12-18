@@ -33,7 +33,7 @@ it('plays every progressive round and counts wrong and undone guesses in the fin
 });
 it('ends a multi-round run when the current round budget is exhausted and Retry resets the whole ladder',async()=>{
  const rounds=generateRuleChallenge('loss','easy'),result=vi.fn();
- render(<GameSession game="rule" difficulty="easy" mode="practice" seed="loss" onResult={result} onClose={()=>{}}/>);
+ render(<GameSession game="rule" difficulty="easy" mode="daily" seed="loss" onResult={result} onClose={()=>{}}/>);
  fireEvent.click(sequenceButton(rounds[0].options.find(s=>sequenceKey(s)===rounds[0].solution)!));
  for(const wrong of rounds[1].options.filter(s=>sequenceKey(s)!==rounds[1].solution).slice(0,rounds[1].limit))fireEvent.click(sequenceButton(wrong));
  await waitFor(()=>expect(result).toHaveBeenCalledOnce());expect(result.mock.calls[0][0]).toMatchObject({won:false,totalMoves:3,moves:3});
@@ -58,4 +58,11 @@ it('updates potential score immediately for mistakes and hints, then uses the fi
 it('updates potential score as time passes in every game',()=>{
  vi.useFakeTimers();Object.defineProperty(document,'hidden',{configurable:true,value:false});
  try{for(const game of ['chain','gravity','rule'] as const){const view=render(<GameSession game={game} difficulty="easy" mode="practice" seed="clock" onResult={()=>{}} onClose={()=>{}}/>);const points=()=>Number(screen.getByTestId('live-score').textContent?.replace(/[^0-9]/g,''));const first=points();act(()=>vi.advanceTimersByTime(1000));expect(points()).toBeLessThan(first);view.unmount();}}finally{vi.useRealTimers();}
+});
+
+it('practice permits every deduction option while daily keeps its original budget',()=>{
+ const rounds=generateRuleChallenge('practice-room','easy'),result=vi.fn();
+ render(<GameSession game="rule" difficulty="easy" mode="practice" seed="practice-room" onResult={result} onClose={()=>{}}/>);
+ for(const p of rounds){for(const wrong of p.options.filter(s=>sequenceKey(s)!==p.solution))fireEvent.click(sequenceButton(wrong));fireEvent.click(sequenceButton(p.options.find(s=>sequenceKey(s)===p.solution)!));}
+ expect(result).toHaveBeenCalledOnce();expect(result.mock.calls[0][0]).toMatchObject({won:true,totalMoves:12});
 });

@@ -26,3 +26,12 @@ it('rejects a different seed that generates an identical board',()=>{
  expect(freshPracticeSeed('chain','easy',()=>++i===1?'second':'third')).toBe('third');
  expect(i).toBe(2);
 });
+
+it('remembers layouts beyond the old thirty-puzzle window for long sessions',()=>{
+ vi.spyOn(engine,'generateChain').mockImplementation(seed=>({n:5,board:[Number(seed)],solution:[0],limit:4}));
+ for(let i=0;i<300;i++)freshPracticeSeed('chain','easy',()=>String(i));
+ let calls=0;expect(freshPracticeSeed('chain','easy',()=>++calls===1?'0':'301')).toBe('301');expect(calls).toBe(2);
+});
+it('generates a long sequence of distinct actual layouts in all three games',()=>{
+ for(const game of ['chain','gravity','rule'] as const){const seen=new Set<string>();for(let i=0;i<60;i++){let attempt=0;const seed=freshPracticeSeed(game,'easy',()=>`long-${game}-${i}-${attempt++}`),fingerprint=puzzleFingerprint(game,'easy',seed);expect(seen.has(fingerprint)).toBe(false);seen.add(fingerprint);}}
+});
