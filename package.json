@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "vite --host 0.0.0.0",
     "build": "tsc -b && vite build",
-    "test": "vitest run"
+    "test": "vitest run",
+    "test:practice": "vitest run src/games/practice-soak.test.ts src/games/practicePolicy.test.ts src/components/AdaptivePractice.test.tsx"
   },
   "dependencies": {
     "lucide-react": "^0.468.0",
