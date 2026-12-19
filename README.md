@@ -5,7 +5,7 @@
 
 Both live demos are public: anyone with either link can open and play Brain Wars. Each deployment stores guest progress independently in your browser.
 
-Three playable puzzles—Chain Reaction, Gravity Shift and Rule Hunter—with daily/practice challenges, hints, undo, responsive dark UI, Brain Score, Brain Profile and Brain Battles.
+Three playable games with a responsive dark UI. Chain Reaction offers Campaign and Pass & Play duels. Gravity Shift and Rule Hunter offer daily and practice challenges with hints and undo. Brain Score, Brain Profile and Brain Battles remain available.
 
 ## Stack
 - React 19, TypeScript, Vite, Tailwind CSS
@@ -16,17 +16,15 @@ Three playable puzzles—Chain Reaction, Gravity Shift and Rule Hunter—with da
 - Vercel frontend; AWS ECS Fargate, RDS, ElastiCache, ECR and Cognito infrastructure in Terraform
 - GitHub Actions CI and OIDC-based API deployment
 
-The public demo runs in **guest mode**, without a hosted backend or enabled sign-in. All three games, daily/practice challenges, scoring, statistics, Brain Profile and QR/link battle invitations work locally. Guest progress stays in local storage in that browser; it does not sync across devices. Guest opponents exchange result links to compare results.
+The public demo runs in **guest mode**, without a hosted backend or enabled sign-in. All three games work locally, along with daily/practice puzzles, scoring, statistics, Brain Profile and QR/link battle invitations. Guest progress stays in local storage in that browser; it does not sync across devices. Guest opponents exchange result links to compare results.
 
 The optional backend source supports Cognito authentication, action-log replay, server scoring, account history and persistent online battles when separately configured and deployed. Guest history and offline link battles remain separate and are never uploaded as ranked scores.
 
 ## Chain Reaction duels
 
-The home screen opens the 6×9 Chain Reaction arena. Play campaign circuits, challenge the CPU, pass one device between players, or join a room. Place anywhere empty or on your own color. Corners burst at two, edges at three, and interior squares at four. Each burst captures its orthogonal neighbors. After both players have moved, capturing the last opposing piece wins.
+Open Chain Reaction from the Brain Wars dashboard to enter the 6×9 arena. Play campaign circuits against the computer or pass one device between two players. Place anywhere empty or on your own color. Corners burst at two, edges at three, and interior squares at four. Each burst captures its orthogonal neighbors. After both players have moved, capturing the last opposing piece wins.
 
-For online play, both players open the same running server. Choose **Create room** and share the six-character code. The guest plays green and enters the code under **Join room**. The room service runs with Vite in development and preview. On a trusted local network, run `pnpm dev` and share the Network URL that Vite prints. Internet play requires a reachable room server. Static-only hosting supports shared-device and computer duels.
-
-Rooms live in server memory and expire after an hour without requests. Reopening the duel in the same browser tab restores the seat after a refresh. Leaving an active room concedes the match.
+Campaign progress and duel statistics are stored in the browser. Online and nearby duel rooms are deferred until the maintainers agree how to integrate them with the existing Spring Boot backend and Redis infrastructure. See [Chain Reaction integration](docs/CHAIN_REACTION_INTEGRATION.md) for the current architecture and proposed backend boundaries. No additional database configuration is required for these browser-based modes.
 
 ## Frontend quick start
 

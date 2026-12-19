@@ -6,6 +6,9 @@
 flowchart TD
     Player([Player]) --> App["src/App.tsx · Dashboard and navigation"]
     App --> Session["components/GameSession.tsx · Shared game UI"]
+    App --> Duel["components/ChainDuel.tsx · Campaign and Pass & Play"]
+    Duel --> DuelEngine["games/duel.ts · 6×9 capture rules"]
+    Duel --> DuelStorage[("Browser-local campaign progress and settings")]
     App --> Battle["components/BrainBattle.tsx · Guest battles"]
     App --> Online["cloud/ · Account sessions and online battles"]
     App --> Profile["components/ · Statistics and Brain Profile"]
@@ -45,6 +48,10 @@ React + TypeScript + Vite; Tailwind CSS; Vitest. Pure game engines have no React
 
 ## Rules and algorithms
 ### Chain Reaction
+The dashboard's Chain Reaction entry opens the 6×9 duel in Campaign or Pass & Play mode. Direct cross-device duel rooms are deferred pending agreement on the existing backend integration. See [Chain Reaction integration](CHAIN_REACTION_INTEGRATION.md).
+
+The original Chain puzzle remains compatible with existing puzzle sessions and battle invitations:
+
 Click an occupied cell to add energy. At four energy it bursts and sends energy to occupied orthogonal neighbors. Protocol 2 uses 5/6/7-wide boards with 2/3/4 independent clusters containing mixed charges. Exact BFS within each cluster gives a globally optimal solution by summing independent costs. Easy/medium/hard require at least 4/9/16 moves, with 3/2/1 spare moves. Never replace a difficult board with a fully charged one. Protocol-1 generation remains frozen for existing invitations and sessions.
 ### Gravity Shift
 Tilt up/right/down/left. All balls slide until stopped by walls or other balls; matching numbered goals capture them. Protocol 2 requires a shortest solution of at least 4/7/10 tilts and uses 2/3/3 balls on 4/5/6-wide boards. BFS stores parent pointers and compact visited keys. Generation rejects trivial/unsolvable boards; a seeded transformation of prevalidated layouts supplies a fallback meeting the same difficulty floor. Allowances add 3/2/1 spare moves. Retry board keeps the puzzle, while New puzzle starts a fresh practice challenge.

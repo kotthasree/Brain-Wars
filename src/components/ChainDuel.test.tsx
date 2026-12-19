@@ -24,3 +24,12 @@ it('starts new campaigns at level one and saves chain speed from the game menu',
  fireEvent.change(speed,{target:{value:'105'}});
  expect(JSON.parse(localStorage.getItem('reaction-settings')!).speed).toBe(105);
 });
+it('offers offline modes and never reconnects to retired rooms',()=>{
+ sessionStorage.setItem('reaction-seat',JSON.stringify({code:'ABC234',token:'old',mode:'Online Multiplayer'}));
+ render(<ChainDuel/>);
+ expect(screen.getByText('Campaign')).toBeTruthy();
+ expect(screen.getByText('Pass & Play')).toBeTruthy();
+ expect(screen.queryByRole('button',{name:/Online Multiplayer|Nearby Multiplayer|Create room|Join room/})).toBeNull();
+ expect(screen.getByText(/Online and nearby multiplayer are temporarily unavailable/)).toBeTruthy();
+ expect(sessionStorage.getItem('reaction-seat')).toBeNull();
+});
