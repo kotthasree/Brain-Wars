@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import React from 'react';
 import {afterEach,it,expect,vi} from 'vitest';
-import {cleanup,render,screen,fireEvent,act,waitFor} from '@testing-library/react';
+import {cleanup,render,screen,fireEvent,act,waitFor,within} from '@testing-library/react';
 import GameSession from './GameSession';
 import {generateChain,chainMove,generateGravity,gravityMove,directions,generateRule} from '../games/engine';
 import {describeSequence,sequenceKey,generateRuleChallenge} from '../games/ruleHunter';
@@ -9,7 +9,24 @@ vi.mock('../auth/Auth',()=>({useAuth:()=>({user:null,ready:true,login:vi.fn(),lo
 import App from '../App';
 afterEach(()=>{cleanup();vi.restoreAllMocks();localStorage.clear();window.history.replaceState(null,'','/');});
 const sequenceButton=(sequence:number[])=>screen.getByRole('button',{name:new RegExp('^Option \\d: '+describeSequence(sequence)+'$')});
-it('fresh practice changes the actual board, while Retry board resets the same puzzle',async()=>{const view=render(<App/>);fireEvent.click(screen.getByRole('button',{name:'Practice'}));fireEvent.click(screen.getAllByRole('button',{name:'Start practice'})[1]);const layout=()=>Array.from(view.container.querySelectorAll('.gravity-cell')).map(e=>e.getAttribute('aria-label')).join('|');const first=layout();expect(first).not.toBe('');fireEvent.click(screen.getByRole('button',{name:'Retry board'}));expect(layout()).toBe(first);fireEvent.click(screen.getByRole('button',{name:'New puzzle'}));await waitFor(()=>expect(layout()).not.toBe(first));expect(screen.getByText(/Retry board resets this puzzle/)).toBeTruthy();});
+it('marks the suggested Chain tile and reports cascades and undo accurately',()=>{
+ const p=generateChain('feedback','easy');
+ const view=render(<GameSession game="chain" difficulty="easy" mode="practice" seed="feedback" onResult={()=>{}} onClose={()=>{}}/>);
+ const tiles=()=>Array.from(view.container.querySelectorAll<HTMLButtonElement>('.chain-board button'));
+ fireEvent.click(screen.getByRole('button',{name:'Hint'}));
+ expect(tiles()[p.solution[0]].classList.contains('chain-hinted')).toBe(true);
+ const index=p.board.findIndex(v=>v===3);
+ expect(index).toBeGreaterThanOrEqual(0);
+ const next=chainMove(p.board,p.n,index),cleared=p.board.filter((v,i)=>v>0&&next[i]===0).length;
+ fireEvent.click(tiles()[index]);
+ expect(view.container.querySelectorAll('.chain-cleared')).toHaveLength(cleared);
+ expect((screen.getByRole('progressbar',{name:'Tiles cleared'}) as HTMLProgressElement).value).toBe(cleared);
+ expect(view.container.querySelector('.chain-hinted')).toBeNull();
+ fireEvent.click(screen.getByRole('button',{name:'Undo'}));
+ expect(view.container.querySelectorAll('.chain-cleared')).toHaveLength(0);
+ expect((screen.getByRole('progressbar',{name:'Tiles cleared'}) as HTMLProgressElement).value).toBe(0);
+});
+it('fresh practice changes the actual board, while Retry board resets the same puzzle',async()=>{const view=render(<App/>);fireEvent.click(screen.getByRole('button',{name:'Practice'}));fireEvent.click(screen.getAllByRole('button',{name:'Start practice'})[0]);const layout=()=>Array.from(view.container.querySelectorAll('.gravity-cell')).map(e=>e.getAttribute('aria-label')).join('|');const first=layout();expect(first).not.toBe('');fireEvent.click(screen.getByRole('button',{name:'Retry board'}));expect(layout()).toBe(first);fireEvent.click(screen.getByRole('button',{name:'New puzzle'}));await waitFor(()=>expect(layout()).not.toBe(first));expect(screen.getByText(/Retry board resets this puzzle/)).toBeTruthy();});
 it('offers a fresh practice board from the fixed daily challenge',()=>{const fresh=vi.fn();render(<GameSession game="gravity" difficulty="easy" mode="daily" seed="daily" onResult={()=>{}} onClose={()=>{}} onNewPuzzle={fresh}/>);fireEvent.click(screen.getByRole('button',{name:'New practice puzzle'}));expect(fresh).toHaveBeenCalledOnce();expect(screen.getByText(/Daily challenges stay the same/)).toBeTruthy();});
 it('applies rapid taps to the latest board instead of a stale render',()=>{const p=generateChain('rapid','easy'),index=p.board.findIndex(v=>v>0&&v<3),row=Math.floor(index/p.n)+1,col=index%p.n+1;expect(index).toBeGreaterThanOrEqual(0);const view=render(<GameSession game="chain" difficulty="easy" mode="practice" seed="rapid" onResult={()=>{}} onClose={()=>{}}/>);const tile=screen.getByRole('button',{name:new RegExp(`^Row ${row}, column ${col}:`)});act(()=>{tile.click();tile.click();});const expected=chainMove(chainMove(p.board,p.n,index),p.n,index);const labels=Array.from(view.container.querySelectorAll('.chain-board button')).map(e=>Number(e.getAttribute('aria-label')?.match(/: (\d) energy/)?.[1]));expect(labels).toEqual(expected);expect(view.container.querySelectorAll('.session-stats strong')[1].textContent).toContain('2');});
 it('ignores duplicate guesses before a rerender and submits only legal actions',async()=>{const p=generateRule('double','medium'),wrong=p.options.find(s=>sequenceKey(s)!==p.solution)!,correct=p.options.find(s=>sequenceKey(s)===p.solution)!,result=vi.fn();render(<GameSession version={2} game="rule" difficulty="medium" mode="practice" seed="double" onResult={result} onClose={()=>{}}/>);const button=sequenceButton(wrong);act(()=>{button.click();button.click();});expect(result).not.toHaveBeenCalled();fireEvent.click(sequenceButton(correct));await waitFor(()=>expect(result).toHaveBeenCalledOnce());expect(result.mock.calls[0][0].totalMoves).toBe(2);expect(result.mock.calls[0][1]).toEqual([{type:'guess',value:sequenceKey(wrong)},{type:'guess',value:sequenceKey(correct)}]);});
@@ -66,3 +83,14 @@ it('practice permits every deduction option while daily keeps its original budge
  for(const p of rounds){for(const wrong of p.options.filter(s=>sequenceKey(s)!==p.solution))fireEvent.click(sequenceButton(wrong));fireEvent.click(sequenceButton(p.options.find(s=>sequenceKey(s)===p.solution)!));}
  expect(result).toHaveBeenCalledOnce();expect(result.mock.calls[0][0]).toMatchObject({won:true,totalMoves:12});
 });
+
+it('opens a playable Chain Reaction match above the Brain Wars dashboard',async()=>{
+ render(<App/>);
+ fireEvent.click(screen.getByRole('button',{name:'Play duel'}));
+ const duel=within(screen.getByRole('dialog',{name:'Chain Reaction'}));
+ fireEvent.click(duel.getByRole('button',{name:/Pass & Play/}));
+ for(const [column,side] of [[1,'empty'],[2,'empty'],[1,'Player 1']] as const){
+  fireEvent.click(duel.getByRole('button',{name:new RegExp('^Row 1, column '+column+': '+side)}));
+ }
+ expect(await duel.findByText('Player 1 won')).toBeTruthy();
+})

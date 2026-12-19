@@ -1,6 +1,39 @@
 # Brain Wars — implementation blueprint
 
 ## Architecture and folders
+
+```mermaid
+flowchart TD
+    Player([Player]) --> App["src/App.tsx · Dashboard and navigation"]
+    App --> Session["components/GameSession.tsx · Shared game UI"]
+    App --> Battle["components/BrainBattle.tsx · Guest battles"]
+    App --> Online["cloud/ · Account sessions and online battles"]
+    App --> Profile["components/ · Statistics and Brain Profile"]
+    Battle --> Session
+    Online --> Session
+    Session --> Engine["games/engine.ts · Puzzle registry and transitions"]
+    Engine --> Chain["games/chain.ts · Chain Reaction and exact solver"]
+    Engine --> Gravity["games/gravity.ts · Gravity Shift"]
+    Engine --> Rule["games/ruleHunter.ts · Rule Hunter"]
+    Engine --> Legacy["games/legacy.ts · Protocol 1"]
+    App --> Practice["games/practice*.ts · Seeds and adaptive difficulty"]
+    Session --> Score["scoring.ts · Run scores"]
+    Profile --> Score
+    App --> Storage[("storage.ts · Browser localStorage")]
+    Battle --> Storage
+    App --> Auth["auth/Auth.tsx · Cognito login"]
+    Auth --> Cognito[AWS Cognito]
+    Online --> API["backend/ · Spring Boot REST API"]
+    Auth --> API
+    API --> Replay["Puzzles.java / QualityPuzzles.java · Generate and replay actions"]
+    Replay -. shared fixtures .-> Engine
+    API --> Postgres[(PostgreSQL · Results and battles)]
+    API --> Redis[(Redis · Leaderboard cache and limits)]
+    Infra["infra/ · Terraform / AWS"] -. provisions .-> API
+    Infra -. provisions .-> Postgres
+    Infra -. provisions .-> Redis
+```
+
 React + TypeScript + Vite; Tailwind CSS; Vitest. Pure game engines have no React dependencies. A shared game session provides timing, undo, reset, hints and results. A registry supplies game metadata so new games can be added without changing the dashboard layout.
 
 - src/games/engine.ts: seeded random generation, game transitions, solvers and validation

@@ -7,6 +7,7 @@ import type {Result} from '../storage';
 vi.mock('../auth/Auth',()=>({useAuth:()=>({user:null,ready:true,login:vi.fn(),logout:vi.fn()}),cloudConfigured:false,AccountControl:()=>null}));
 afterEach(()=>{cleanup();localStorage.clear();window.history.replaceState(null,'','/');});
 for(const [index,game] of (['chain','gravity','rule'] as const).entries()){
+ if(game==='chain')continue; // Chain launches a head-to-head duel.
  for(const scenario of ['insufficient','promote','hard','disabled','daily'] as const){
   it(`${game}: application respects ${scenario} practice progression`,()=>{
    const records:Result[]=[];

@@ -3,7 +3,35 @@ export type GameId = 'chain' | 'gravity' | 'rule';
 export const level = (d: Difficulty) => ['easy','medium','hard'].indexOf(d);
 export function random(seed: string) { let h=2166136261; for(const c of seed) h=Math.imul(h^c.charCodeAt(0),16777619); return () => {h+=0x6D2B79F5;let t=h;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return ((t^t>>>14)>>>0)/4294967296;}; }
 export function neighbors(i:number,n:number){return [i%n>0?i-1:-1,i%n<n-1?i+1:-1,i>=n?i-n:-1,i<n*(n-1)?i+n:-1].filter(x=>x>=0);}
-export function chainMove(board:number[],n:number,index:number){const b=[...board];if(!Number.isInteger(index)||index<0||index>=b.length||!b[index])return b;const q=[index];while(q.length){const i=q.shift()!;if(!b[i])continue;b[i]++;if(b[i]>=4){b[i]=0;q.push(...neighbors(i,n).filter(j=>b[j]>0));}}return b;}
+export interface ChainImpact {
+ index:number;
+ wave:number;
+ before:number;
+ targets:number[];
+}
+export function chainMove(board:number[],n:number,index:number,trace?:ChainImpact[]){
+ const next=[...board];
+ if(!Number.isInteger(index)||!next[index])return next;
+ let wave=0, pending=[index];
+ while(pending.length){
+  const following:number[]=[];
+  for(const cell of pending){
+   const before=next[cell];
+   if(!before)continue;
+   next[cell]++;
+   const targets:number[]=[];
+   if(next[cell]>=4){
+    next[cell]=0;
+    targets.push(...neighbors(cell,n).filter(i=>next[i]>0));
+    following.push(...targets);
+   }
+   trace?.push({index:cell,wave,before,targets});
+  }
+  pending=following;
+  wave++;
+ }
+ return next;
+}
 export {solveChain as chainSolution} from './chain';
 export {chainSolution as legacyChainSolution} from './legacy';
 import {generateChainV2} from './chain';
