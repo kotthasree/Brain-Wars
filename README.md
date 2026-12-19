@@ -22,11 +22,11 @@ The optional backend source supports Cognito authentication, action-log replay, 
 
 ## Chain Reaction duels
 
-The home screen opens the 6×9 Chain Reaction arena. Play campaign circuits, challenge the CPU, pass one device between players, or join a room. Place anywhere empty or on your own color. Corners burst at two, edges at three, and interior squares at four. Each burst captures its orthogonal neighbors. After both players have moved, capturing the last opposing piece wins.
+Open Chain Reaction from the Brain Wars dashboard to enter the 6×9 arena. Play campaign circuits, challenge the CPU, pass one device between players, or join a room. Place anywhere empty or on your own color. Corners burst at two, edges at three, and interior squares at four. Each burst captures its orthogonal neighbors. After both players have moved, capturing the last opposing piece wins.
 
-For online play, both players open the same running server. Choose **Create room** and share the six-character code. The guest plays green and enters the code under **Join room**. The room service runs with Vite in development and preview. On a trusted local network, run `pnpm dev` and share the Network URL that Vite prints. Internet play requires a reachable room server. Static-only hosting supports shared-device and computer duels.
+For online play, both players open the same running server. Choose **Create room** and share the six-character code. The guest plays green and enters the code under **Join room**. The room service runs with Vite in development and preview. On a trusted local network, run `pnpm dev` and share the Network URL that Vite prints. For Vercel, the room API is provided by the function in api/duel.ts. Provision a shared Redis REST database (for example Upstash) and set UPSTASH_REDIS_REST_URL and UPSTASH_REDIS_REST_TOKEN as server-side Vercel environment variables, then redeploy. Keep these credentials out of frontend VITE_ variables. Until storage is configured, room controls report unavailable; campaign and shared-device play continue to work.
 
-Rooms live in server memory and expire after an hour without requests. Reopening the duel in the same browser tab restores the seat after a refresh. Leaving an active room concedes the match.
+Local rooms live in server memory and hosted rooms use Redis. Both expire after an hour without requests. Reopening the duel in the same browser tab restores the seat after a refresh. Leaving an active room concedes the match.
 
 ## Frontend quick start
 
