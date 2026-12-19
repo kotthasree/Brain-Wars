@@ -118,3 +118,11 @@
 @keyframes flight{0%{opacity:.7}90%{opacity:1}100%{transform:translate(var(--dx),var(--dy));opacity:0}}
 @keyframes spark{from{transform:scale(.4);opacity:1}to{transform:scale(1.6);opacity:0}}
 @media(prefers-reduced-motion:reduce){.cluster,.blast *{animation:none!important}.blast{display:none}}
+
+.duel-availability {
+ margin-top:12px;
+ color:#a5a6af;
+ font-size:12px;
+ line-height:1.5;
+}
+.reactor .mode-card:last-child { grid-column:1/-1; }
