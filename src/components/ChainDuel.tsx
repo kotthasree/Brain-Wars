@@ -16,13 +16,14 @@ function load<T,>(key:string,initial:T):T{
 }
 function save(key:string,value:unknown){try{localStorage.setItem('reaction-'+key,JSON.stringify(value));}catch{/* Storage may be unavailable. */}}
 async function request(action:string,params:Record<string,string>,token=''):Promise<Seat>{
- const res=await fetch('/api/duel/'+action+'?'+new URLSearchParams(params),{method:'POST',headers:{'x-duel-client':'1','x-seat':token}});
+ const res=await fetch('/api/duel?'+new URLSearchParams({...params,action}),{method:'POST',headers:{'x-duel-client':'1','x-seat':token}});
  if(!res.headers.get('content-type')?.includes('application/json'))throw Error('Connect both players to the same room server.');
  const data=await res.json();if(!res.ok)throw Error(data.error);return data;
 }
 export default function ChainDuel({onClose}:{onClose?:()=>void}){
  const [mode,setMode]=useState<Mode>('Pass & Play'),[active,setActive]=useState(false),[panel,setPanel]=useState<Panel>(null);
  const [local,setLocal]=useState(newDuel),[seat,setSeat]=useState<Seat|null>(null);
+ const [roomAvailable,setRoomAvailable]=useState<boolean|null>(null);
  const [code,setCode]=useState(''),[error,setError]=useState(''),[busy,setBusy]=useState(false);
  const [prefs,setPrefs]=useState(()=>{const saved=load('settings',{muted:false,speed:250});return {muted:saved.muted,speed:saved.speed===105?105:250};});
  const [stats,setStats]=useState<Progress>(()=>load('progress',{played:0,wins:0,best:0,stars:{},last:''}));
@@ -54,6 +55,11 @@ export default function ChainDuel({onClose}:{onClose?:()=>void}){
   gain.gain.setValueAtTime(.0001,now);gain.gain.exponentialRampToValueAtTime(.09,now+.009);gain.gain.exponentialRampToValueAtTime(.0001,now+.115);
   osc.connect(gain);gain.connect(ctx.destination);osc.start();osc.stop(now+.12);
  }
+ useEffect(()=>{
+  let live=true;
+  fetch('/api/duel?action=availability',{headers:{'x-duel-client':'1'}}).then(async res=>res.ok&&(await res.json()).available===true).then(value=>{if(live)setRoomAvailable(value);}).catch(()=>{if(live)setRoomAvailable(false);});
+  return ()=>{live=false;};
+ },[]);
  useEffect(()=>{save('settings',prefs);},[prefs]);
  useEffect(()=>{save('progress',stats);},[stats]);
  useEffect(()=>{if(panel){if(dialog.current?.showModal)dialog.current.showModal();else dialog.current?.setAttribute('open','');}else dialog.current?.close?.();},[panel]);
@@ -140,7 +146,7 @@ export default function ChainDuel({onClose}:{onClose?:()=>void}){
  {panel==='Stats'&&<dl>{[['Completed matches',stats.played],['First player / personal wins',stats.wins],['Longest chain',stats.best]].map(([k,v])=><div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>}
  {panel==='Achievements'&&<dl>{[3,6,10,21,28].map(n=><div key={n}><dt>Chain ×{n}</dt><dd>{stats.best>=n?'Unlocked':'Locked'}</dd></div>)}</dl>}
  {panel==='Levels'&&<><label>Circuit<select value={level} onChange={e=>setLevel(Number(e.target.value))}>{Array.from({length:100},(_,k)=><option key={k} value={k+1} disabled={k+1>unlocked}>{k+1} · {k+1>unlocked?'Locked':'★'.repeat(stats.stars[k+1]??0)||'Open'}</option>)}</select></label><button className="primary" onClick={()=>start('Campaign',level)}>Launch circuit <Zap/></button></>}
- {panel==='Room'&&<><p>{mode==='Nearby Multiplayer'?'Open the same server address on both devices over Wi-Fi.':'Both players need the same reachable server. Share the code with your friend.'}</p><button className="primary" disabled={busy} onClick={()=>void connect(false)}>Create room</button><form onSubmit={e=>{e.preventDefault();void connect(true);}}><label>Room code<input value={code} maxLength={6} onChange={e=>setCode(e.target.value.toUpperCase())}/></label><button className="duel-secondary" disabled={busy||code.trim().length!==6}>Join room</button></form></>}
+ {panel==='Room'&&<><p role="status">{roomAvailable===null?'Checking room service…':roomAvailable?'Room service available.':'Room service unavailable on this deployment.'}</p><p>{mode==='Nearby Multiplayer'?'Open the same server address on both devices over Wi-Fi.':'Both players need the same reachable server. Share the code with your friend.'}</p><button className="primary" disabled={busy||roomAvailable!==true} onClick={()=>void connect(false)}>Create room</button><form onSubmit={e=>{e.preventDefault();void connect(true);}}><label>Room code<input value={code} maxLength={6} onChange={e=>setCode(e.target.value.toUpperCase())}/></label><button className="duel-secondary" disabled={busy||roomAvailable!==true||code.trim().length!==6}>Join room</button></form></>}
  {panel==='Pause'&&<><button className="duel-secondary" onClick={()=>setPanel('Settings')}>Settings</button>{!seat&&<button className="duel-secondary" onClick={()=>start(mode)}>Restart match</button>}<button className="duel-secondary" disabled={busy} onClick={()=>void home()}>{seat?'Leave room':'Main menu'}</button></>}
  {error&&<p role="alert">{error}</p>}</dialog>}{error&&!panel&&<p role="alert">{error}</p>}</div></main>;
 }
