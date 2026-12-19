@@ -20,6 +20,14 @@ The public demo runs in **guest mode**, without a hosted backend or enabled sign
 
 The optional backend source supports Cognito authentication, action-log replay, server scoring, account history and persistent online battles when separately configured and deployed. Guest history and offline link battles remain separate and are never uploaded as ranked scores.
 
+## Chain Reaction duels
+
+The home screen opens the 6×9 Chain Reaction arena. Play campaign circuits, challenge the CPU, pass one device between players, or join a room. Place anywhere empty or on your own color. Corners burst at two, edges at three, and interior squares at four. Each burst captures its orthogonal neighbors. After both players have moved, capturing the last opposing piece wins.
+
+For online play, both players open the same running server. Choose **Create room** and share the six-character code. The guest plays green and enters the code under **Join room**. The room service runs with Vite in development and preview. On a trusted local network, run `pnpm dev` and share the Network URL that Vite prints. Internet play requires a reachable room server. Static-only hosting supports shared-device and computer duels.
+
+Rooms live in server memory and expire after an hour without requests. Reopening the duel in the same browser tab restores the seat after a refresh. Leaving an active room concedes the match.
+
 ## Frontend quick start
 
 ### Prerequisites
